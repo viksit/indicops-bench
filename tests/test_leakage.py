@@ -7,10 +7,10 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 from eval import qualification_text
-from hinglishops import generator_v1 as gen
-from hinglishops.graders import grade_instruction_output, grade_state_output
-from hinglishops.normalization import normalized
-from hinglishops.parser_baseline import parse_state, shortcut
+from indicops_bench import generator_v1 as gen
+from indicops_bench.graders import grade_instruction_output, grade_state_output
+from indicops_bench.normalization import normalized
+from indicops_bench.parser_baseline import parse_state, shortcut
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = gen.generate()

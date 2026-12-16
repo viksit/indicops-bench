@@ -223,50 +223,6 @@ wheels = [
 ]
 
 [[package]]
-name = "hinglishops"
-version = "1.0.0"
-source = { editable = "." }
-
-[package.optional-dependencies]
-anthropic = [
-    { name = "anthropic" },
-]
-hf = [
-    { name = "torch" },
-    { name = "transformers" },
-]
-mlx = [
-    { name = "mlx-lm" },
-]
-openai = [
-    { name = "openai" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "jsonschema" },
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "anthropic", marker = "extra == 'anthropic'", specifier = ">=0.50" },
-    { name = "mlx-lm", marker = "extra == 'mlx'", specifier = ">=0.32.2" },
-    { name = "openai", marker = "extra == 'openai'", specifier = ">=1.70" },
-    { name = "torch", marker = "extra == 'hf'" },
-    { name = "transformers", marker = "extra == 'hf'", specifier = ">=4.48" },
-]
-provides-extras = ["mlx", "hf", "openai", "anthropic"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "jsonschema" },
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[[package]]
 name = "httpcore2"
 version = "2.18.1"
 source = { registry = "https://pypi.org/simple" }
@@ -332,6 +288,50 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz", hash = "sha256:136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed", size = 227462, upload-time = "2026-12-10T23:00:32.737Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl", hash = "sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4", size = 70668, upload-time = "2026-12-10T23:00:31.536Z" },
+]
+
+[[package]]
+name = "indicops-bench"
+version = "1.0.0"
+source = { editable = "." }
+
+[package.optional-dependencies]
+anthropic = [
+    { name = "anthropic" },
+]
+hf = [
+    { name = "torch" },
+    { name = "transformers" },
+]
+mlx = [
+    { name = "mlx-lm" },
+]
+openai = [
+    { name = "openai" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "jsonschema" },
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "anthropic", marker = "extra == 'anthropic'", specifier = ">=0.50" },
+    { name = "mlx-lm", marker = "extra == 'mlx'", specifier = ">=0.32.2" },
+    { name = "openai", marker = "extra == 'openai'", specifier = ">=1.70" },
+    { name = "torch", marker = "extra == 'hf'" },
+    { name = "transformers", marker = "extra == 'hf'", specifier = ">=4.48" },
+]
+provides-extras = ["mlx", "hf", "openai", "anthropic"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "jsonschema" },
+    { name = "pytest" },
+    { name = "ruff" },
 ]
 
 [[package]]

@@ -8,9 +8,9 @@ from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
 
-from hinglishops import __version__, parser_baseline
-from hinglishops.graders import grade_instruction_output, grade_state_output
-from hinglishops.stopping import resolve_stop_token_ids, verify_stop_policy
+from indicops_bench import __version__, parser_baseline
+from indicops_bench.graders import grade_instruction_output, grade_state_output
+from indicops_bench.stopping import resolve_stop_token_ids, verify_stop_policy
 
 ROOT = Path(__file__).resolve().parent
 SPLITS = {

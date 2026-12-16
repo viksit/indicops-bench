@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from hinglishops.graders import grade_instruction_output as grade
+from indicops_bench.graders import grade_instruction_output as grade
 
 J = {"format": "json_deva", "exact_tips": 2, "required_word": "उपज"}
 B = {

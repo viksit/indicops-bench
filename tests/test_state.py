@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from hinglishops.graders import grade_state_output
+from indicops_bench.graders import grade_state_output
 
 GOLD = {
     "order_id": "ABC-7",

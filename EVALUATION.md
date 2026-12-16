@@ -1,9 +1,9 @@
-# HinglishOps 1.0.0
+# IndicOps-Bench 1.0.0
 
 Run these commands at the repository root with Python 3.11 or later.
 
 ```sh
-python3 -m hinglishops.generator_v1
+python3 -m indicops_bench.generator_v1
 uv run --with pytest pytest
 python3 eval.py --backend parser --split v1_synthetic --out receipts/synthetic.json
 ```

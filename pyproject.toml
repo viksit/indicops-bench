@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hinglishops"
+name = "indicops-bench"
 version = "1.0.0"
-description = "Hinglish order tracking and Hindi instruction checks"
+description = "Indic operational chat state tracking and native-script instruction checks"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
 
@@ -19,7 +19,7 @@ anthropic = ["anthropic>=0.50"]
 dev = ["pytest", "jsonschema", "ruff"]
 
 [tool.setuptools]
-packages = ["hinglishops"]
+packages = ["indicops_bench"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

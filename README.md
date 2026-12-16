@@ -1,5 +1,5 @@
 ---
-pretty_name: HinglishOps
+pretty_name: IndicOps-Bench
 license: apache-2.0
 language:
   - hi
@@ -11,8 +11,8 @@ task_categories:
   - text-generation
   - question-answering
 tags:
-  - hinglish
   - indic
+  - hinglish
   - state-tracking
   - instruction-following
   - devanagari
@@ -32,10 +32,13 @@ configs:
         path: data/natural60/natural60_inst.jsonl
 ---
 
-# HinglishOps v1.0.0
+# IndicOps-Bench v1.0.0
 
-HinglishOps is a small, deterministically graded benchmark for Indian
-operational chat. It has two tracks:
+**IndicOps-Bench** is a small, deterministically graded benchmark for Indian
+operational chat. **v1.0.0 ships the Hindi/Hinglish seed track** (460 items),
+built to expand into **Tanglish, Banglish, Kanglish, Tenglish, Marathi-English,
+and native Indic scripts** under the same deterministic harness. It has two
+tracks:
 
 - **Part A: Multi-turn Hinglish state tracking.** The model reads a messy
   Roman-script Hinglish order chat and returns the final order as one JSON object.
@@ -71,7 +74,9 @@ Existing public benchmarks cover parts of this problem:
 - **Tau-bench** and **MultiWOZ** test multi-turn tool use and state tracking,
   but in English only.
 
-HinglishOps targets the gap between them.
+IndicOps-Bench targets the gap between them, starting with the Hindi/Hinglish
+seed track and designed to extend cleanly across Tanglish, Banglish, Kanglish,
+Tenglish, Marathi-English, and native Indic scripts.
 
 ### Part A: Multi-turn Hinglish state tracking
 
@@ -220,7 +225,10 @@ required and forbidden whole words, word count, and supplied facts.
   enclosing Markdown fence. Duplicate keys and extra text are still rejected.
   Each result lists the wrappers removed.
 
-In the current baselines strict and recovered scores are identical for every model.
+Strict and recovered scores are identical for `Dhīr-2B` and `Qwen3.5-9B`;
+`Qwen3.5-2B` occasionally emits `<think>` or fence wrappers on state rows,
+where recovered parsing adds +5.6 pp on Natural-60 state (`36.1%` to `41.7%`
+BF16; `19.4%` to `25.0%` 4-bit) and +4.0 to +5.0 pp on v0 legacy state.
 
 ### Stop-token qualification gate (mandatory)
 
@@ -237,7 +245,7 @@ uses `--no-thinking` and the native stop IDs `[248044, 248046]`, and passes `860
 
 ```python
 import json
-from hinglishops.graders import grade_state_output, grade_instruction_output
+from indicops_bench.graders import grade_state_output, grade_instruction_output
 
 row = json.loads(open("data/natural60/natural60_state.jsonl").readline())
 res = grade_state_output(model_text, row["gold"], row.get("aliases"))
@@ -287,7 +295,7 @@ Receipts from the repository tests and `data/natural60/verify_natural60.py`:
 Regenerate and test:
 
 ```sh
-python3 -m hinglishops.generator_v1
+python3 -m indicops_bench.generator_v1
 uv run --with pytest pytest
 ```
 
@@ -307,25 +315,33 @@ Part B reports **full pass rate**. Small splits carry wide error
 
 ### v1 Synthetic (200 state + 200 instruction)
 
-| Model | State exact | Mental-math | Instruction pass |
-|---|---|---|---|
-| Deterministic template parser | 100.0% | 100.0% | 0.0% |
-| Stock Dhīr-2B | 15.5% | 0.0% | 33.0% |
-| Dhīr-2B-Plus (FP16) | 32.0% | 0.0% | 44.5% |
-| Dhīr-2B-Plus (4-bit) | 19.0% | 0.0% | 23.0% |
-| Qwen3.5-9B-MLX-4bit | 77.5% | 0.0% | 47.0% |
-| GPT / Claude / Gemini | TBD | TBD | TBD |
+| Model | Size | State exact | Mental-math | Instruction pass |
+|---|---|---|---|---|
+| Deterministic template parser | — | 100.0% (200/200) | 100.0% (200/200) | 0.0% (0/200) |
+| Stock Dhīr-2B | 4.07 GB | 15.5% (31/200) | 0.0% (0/200) | 33.0% (66/200) |
+| Dhīr-2B-Plus (FP16) | 4.07 GB | 32.0% (64/200) | 0.0% (0/200) | 44.5% (89/200) |
+| Dhīr-2B-Plus (8-bit) | 2.17 GB | 30.5% (61/200) | 0.0% (0/200) | 45.0% (90/200) |
+| Dhīr-2B-Plus (4-bit mixed8) | 1.29 GB | 26.5% (53/200) | 0.0% (0/200) | 30.5% (61/200) |
+| Dhīr-2B-Plus (4-bit) | 1.15 GB | 19.0% (38/200) | 0.0% (0/200) | 23.0% (46/200) |
+| Qwen3.5-2B (BF16, no-think) | 4.45 GB | 14.5% (29/200) | 0.0% (0/200) | 53.5% (107/200) |
+| Qwen3.5-2B (4-bit, no-think) | 1.75 GB | 12.0% (24/200) | 0.0% (0/200) | 30.5% (61/200) |
+| Qwen3.5-9B (4-bit, no-think) | 5.98 GB | 77.5% (155/200) | 0.0% (0/200) | 47.0% (94/200) |
+| GPT / Claude / Gemini | — | TBD | TBD | TBD |
 
 ### Natural-60 (36 state + 24 instruction)
 
-| Model | State exact | Mental-math | Instruction pass |
-|---|---|---|---|
-| Deterministic template parser | 0.0% | 0.0% | 0.0% |
-| Stock Dhīr-2B | 13.9% | 0.0% | 8.3% |
-| Dhīr-2B-Plus (FP16) | 5.6% | 0.0% | 66.7% |
-| Dhīr-2B-Plus (4-bit) | 5.6% | 0.0% | 45.8% |
-| Qwen3.5-9B-MLX-4bit | 80.6% | 22.2% | 41.7% |
-| GPT / Claude / Gemini | TBD | TBD | TBD |
+| Model | Size | State exact | Mental-math | Instruction pass |
+|---|---|---|---|---|
+| Deterministic template parser | — | 0.0% (0/36) | 0.0% (0/36) | 0.0% (0/24) |
+| Stock Dhīr-2B | 4.07 GB | 13.9% (5/36) | 0.0% (0/36) | 8.3% (2/24) |
+| Dhīr-2B-Plus (FP16) | 4.07 GB | 5.6% (2/36) | 0.0% (0/36) | 66.7% (16/24) |
+| Dhīr-2B-Plus (8-bit) | 2.17 GB | 8.3% (3/36) | 0.0% (0/36) | 66.7% (16/24) |
+| Dhīr-2B-Plus (4-bit mixed8) | 1.29 GB | 0.0% (0/36) | 0.0% (0/36) | 45.8% (11/24) |
+| Dhīr-2B-Plus (4-bit) | 1.15 GB | 5.6% (2/36) | 0.0% (0/36) | 45.8% (11/24) |
+| Qwen3.5-2B (BF16, no-think) | 4.45 GB | 36.1% (13/36) | 0.0% (0/36) | 8.3% (2/24) |
+| Qwen3.5-2B (4-bit, no-think) | 1.75 GB | 19.4% (7/36) | 0.0% (0/36) | 4.2% (1/24) |
+| Qwen3.5-9B (4-bit, no-think) | 5.98 GB | 80.6% (29/36) | 22.2% (8/36) | 41.7% (10/24) |
+| GPT / Claude / Gemini | — | TBD | TBD | TBD |
 
 Frontier reference slots are empty. Fill them with
 `eval.py --backend openai|anthropic`.
@@ -337,20 +353,39 @@ Frontier reference slots are empty. Fill them with
   schema on all 36 items). Its instruction shortcut (repeat a keyword and
   punctuation) scores **0.0%** everywhere. This shows the synthetic state
   split is solvable by templates and Natural-60 is not.
-- **Dhīr-2B-Plus (FP16) leads on Natural-60 strict Devanagari instructions:**
-  **66.7%** (16/24), against **41.7%** (10/24) for the 9B Qwen3.5 model
-  (+25.0 pp) and **8.3%** (2/24) for stock Dhīr-2B (+58.3 pp). That is a
-  24-item split, so treat it as directional.
-- **The 2B model does not generalize on Natural-60 state tracking:**
-  **5.6%** (2/36), against **80.6%** (29/36) for Qwen3.5-9B. On the
-  synthetic state split, Dhīr-2B-Plus reaches 32.0%. Most Natural-60 failures
-  are invalid or schema-breaking JSON (json_valid 41.7%).
-- **Mental-math totals are near zero for every model** (Qwen3.5-9B: 22.2% on
-  Natural-60, 0.0% on synthetic). Use `tool_total_exact` as the practical tier.
-- **4-bit quantization costs Dhīr-2B-Plus** on most columns (instruction
-  pass 44.5% to 23.0% on synthetic, 66.7% to 45.8% on Natural-60).
-- On synthetic Part B, Qwen3.5-9B (47.0%) is only 2.5 pp above
-  Dhīr-2B-Plus FP16 (44.5%).
+- **Universal 4-bit Indic quantization cliff (`-17` to `-23` pts), fully
+  recovered by 8-bit MLX.** Standard 4-bit affine quantization severely
+  degrades both 2B model families on Indic operational tasks:
+  - `Dhīr-2B-Plus` loses **21.5 pts** on `v1_synthetic` instructions (`44.5%`
+    FP16 to `23.0%` 4-bit), **20.8 pts** on Natural-60 instructions (`66.7%`
+    to `45.8%`), and **13.0 pts** on `v1_synthetic` state (`32.0%` to `19.0%`).
+    Keeping embeddings in 8-bit (`4-bit mixed8`, `1.29 GB`) only partially
+    recovers `v1_synthetic` (`30.5%` inst, `26.5%` state) and leaves
+    Natural-60 at `45.8%` inst / `0.0%` state. **8-bit MLX (`2.17 GB`)**
+    fully recovers FP16 performance: **`66.7%` (`16/24`)** Natural-60 inst,
+    **`45.0%` (`90/200`)** `v1_synthetic` inst, **`30.5%` (`61/200`)**
+    `v1_synthetic` state, and **`8.3%` (`3/36`)** Natural-60 state.
+  - `Qwen3.5-2B` (no-think) drops **23.0 pts** on `v1_synthetic` instructions
+    (`53.5%` BF16 `107/200` at `4.45 GB` to `30.5%` 4-bit `61/200` at `1.75 GB`)
+    and **16.7 pts** on Natural-60 state (`36.1%` `13/36` to `19.4%` `7/36`),
+    while Natural-60 instruction drops from `8.3%` (`2/24`) to `4.2%` (`1/24`).
+- **Dhīr-2B-Plus (FP16 / 8-bit) leads on Natural-60 strict Devanagari
+  instructions:** **`66.7%` (`16/24`)**, against **`41.7%` (`10/24`)** for
+  the 9B Qwen3.5 model (`+25.0` pp), **`8.3%` (`2/24`)** for `Qwen3.5-2B`
+  BF16 (`+58.3` pp), and **`8.3%` (`2/24`)** for stock Dhīr-2B (`+58.3` pp).
+  That is a 24-item split, so treat it as directional.
+- **2B models split on Natural-60 state vs. Devanagari instructions:**
+  `Qwen3.5-2B` BF16 reaches **`36.1%` (`13/36`)** on Natural-60 state
+  (`14.5%` `29/200` on `v1_synthetic` state, `53.5%` `107/200` on
+  `v1_synthetic` inst) while failing Natural-60 Devanagari instructions
+  (`2/24 = 8.3%`). `Dhīr-2B-Plus (8-bit)` does the inverse (`16/24 = 66.7%`
+  Natural-60 inst, `3/36 = 8.3%` Natural-60 state). Both trail
+  `Qwen3.5-9B` (`29/36 = 80.6%`) on Natural-60 state tracking.
+- **Mental-math totals remain weak across every model (honest `Qwen3.5-9B`
+  note):** `Qwen3.5-9B` gets **`8/36 (22.2%)`** on Natural-60 mental-math
+  totals and **`0/200 (0.0%)`** on `v1_synthetic` mental-math; every 2B model
+  scores `0.0%` on mental-math across both splits. Use `tool_total_exact` as
+  the practical tier and keep arithmetic in a deterministic calculator/tool.
 
 ### v0 legacy comparison (200 + 200)
 
@@ -359,8 +394,12 @@ Frontier reference slots are empty. Fill them with
 | Deterministic template parser | 100.0% | 0.0% |
 | Stock Dhīr-2B | 0.0% | 7.5% |
 | Dhīr-2B-Plus (FP16) | 0.0% | 96.5% |
+| Dhīr-2B-Plus (8-bit) | 0.0% | 95.5% |
+| Dhīr-2B-Plus (4-bit mixed8) | 0.0% | 89.0% |
 | Dhīr-2B-Plus (4-bit) | 0.0% | 86.5% |
-| Qwen3.5-9B-MLX-4bit | 80.5% | 69.5% |
+| Qwen3.5-2B (BF16, no-think) | 20.0% | 10.0% |
+| Qwen3.5-2B (4-bit, no-think) | 6.0% | 5.0% |
+| Qwen3.5-9B (4-bit, no-think) | 80.5% | 69.5% |
 
 The v0 state prompts end without an explicit "send the final JSON" turn.
 The Dhīr models answer with prose plus JSON, so strict parsing fails on all
@@ -374,7 +413,7 @@ The evaluator applies v1 grading to legacy rows.
 ## 6. Limitations and provenance
 
 - **`v1_synthetic` is programmatic.** It comes from a seeded generator
-  (`hinglishops/generator_v1.py`, seed `36171`) with shared templates. A
+  (`indicops_bench/generator_v1.py`, seed `36171`) with shared templates. A
   template parser solves it (100.0%), so it measures a baseline floor, not
   real-world robustness.
 - **Natural-60 is small and not yet human-reviewed.** It was drafted by
@@ -387,8 +426,10 @@ The evaluator applies v1 grading to legacy rows.
   drafting model's idea of Hinglish. It is not collected from real users.
 - **Grader scope.** Part B checks form, script, words and facts. It does not
   judge fluency, correctness or usefulness. Part A uses one fixed schema.
-- **Language coverage.** Hinglish (Roman-script Hindi-English) and Devanagari
-  Hindi only. No other Indic languages or scripts yet.
+- **Language coverage.** v1.0.0 is the Hindi/Hinglish (Roman-script
+  Hindi-English) and Devanagari Hindi seed track. Expansion tracks for
+  Tanglish, Banglish, Kanglish, Tenglish, Marathi-English, and native Indic
+  scripts are planned next.
 - **Baselines are single runs** with no seeds or confidence intervals, and
   no frontier API results yet.
 - **Data rights.** The Apache license covers the code. Review data rights separately
@@ -399,14 +440,14 @@ The evaluator applies v1 grading to legacy rows.
 ## 7. Repository layout, license and citation
 
 ```text
-hinglishops/
+indicops-bench/
 ├── README.md                  dataset card (this file)
 ├── EVALUATION.md              scoring and grader notes
 ├── CITATION.cff
 ├── LICENSE                    Apache 2.0
 ├── pyproject.toml
 ├── eval.py                    CLI: --backend mlx|openai|anthropic|hf|parser
-├── hinglishops/               generator_v1, graders, normalization,
+├── indicops_bench/            generator_v1, graders, normalization,
 │                              parser_baseline, stopping
 ├── data/
 │   ├── synthetic/             state_test_v1.jsonl, inst_test_v1.jsonl, SHA256SUMS
@@ -424,18 +465,18 @@ hinglishops/
 ### BibTeX
 
 ```bibtex
-@misc{gaur2026hinglishops,
+@misc{gaur2026indicops,
   author       = {Gaur, Viksit},
-  title        = {{HinglishOps}: A Benchmark for Multi-Turn Hinglish State Tracking and Strict Devanagari Instruction Following},
+  title        = {{IndicOps-Bench}: A Benchmark for Indic Operational Chat State Tracking and Strict Native-Script Instruction Following},
   year         = {2026},
   version      = {1.0.0},
-  howpublished = {\url{https://github.com/viksit/hinglishops}},
+  howpublished = {\url{https://github.com/viksit/indicops-bench}},
   note         = {Apache-2.0}
 }
 ```
 
 ### Plain-text citation
 
-Gaur, V. (2026). *HinglishOps: A Benchmark for Multi-Turn Hinglish State
-Tracking and Strict Devanagari Instruction Following* (v1.0.0). GitHub:
-viksit/hinglishops. Apache-2.0.
+Gaur, V. (2026). *IndicOps-Bench: A Benchmark for Indic Operational Chat State
+Tracking and Strict Native-Script Instruction Following* (v1.0.0). GitHub:
+viksit/indicops-bench. Apache-2.0.

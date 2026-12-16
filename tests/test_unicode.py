@@ -1,6 +1,6 @@
 import pytest
 
-from hinglishops.normalization import (
+from indicops_bench.normalization import (
     count_words,
     has_devanagari,
     has_latin_leak,

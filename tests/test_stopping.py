@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 import eval as runner
-from hinglishops.stopping import resolve_stop_token_ids, verify_stop_policy
+from indicops_bench.stopping import resolve_stop_token_ids, verify_stop_policy
 
 
 class Tokenizer:
