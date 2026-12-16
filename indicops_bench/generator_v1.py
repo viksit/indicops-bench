@@ -47,7 +47,8 @@ SYSTEM = (
     'Use kg and INR per kg. Return exactly {"order_id":str,"city":str,'
     '"delivery_slot":"morning"|"afternoon"|"evening","items":[{"name":str,'
     '"qty":int,"unit_price":int}],"total_inr":int}. Sort by Roman product name. '
-    "Use each product once. Compute the final bill in rupees."
+    "Use each product once. Set total_inr (a single plain integer only, "
+    "never write a math formula or expression) to the final bill in rupees."
 )
 
 

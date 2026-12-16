@@ -32,9 +32,9 @@ configs:
         path: data/natural60/natural60_inst.jsonl
 ---
 
-# IndicOps-Bench v1.0.0
+# IndicOps-Bench (Hindi/Hinglish v1)
 
-**IndicOps-Bench** is a small, deterministically graded benchmark for Indian
+**IndicOps-Bench (Hindi/Hinglish v1)** is a small, deterministically graded benchmark for Indian
 operational chat. **v1.0.0 ships the Hindi/Hinglish seed track** (460 items),
 built to expand into **Tanglish, Banglish, Kanglish, Tenglish, Marathi-English,
 and native Indic scripts** under the same deterministic harness. It has two
@@ -225,10 +225,10 @@ required and forbidden whole words, word count, and supplied facts.
   enclosing Markdown fence. Duplicate keys and extra text are still rejected.
   Each result lists the wrappers removed.
 
-Strict and recovered scores are identical for `Dhīr-2B` and `Qwen3.5-9B`;
-`Qwen3.5-2B` occasionally emits `<think>` or fence wrappers on state rows,
-where recovered parsing adds +5.6 pp on Natural-60 state (`36.1%` to `41.7%`
-BF16; `19.4%` to `25.0%` 4-bit) and +4.0 to +5.0 pp on v0 legacy state.
+Strict and recovered scores are identical across all `v1_synthetic` and
+`natural60` splits for every baseline; `Qwen3.5-2B` only differs on
+`v0_legacy` state rows (where recovered parsing removes `<think>` or fence
+wrappers for +4.0 pp BF16, `20.0%` to `24.0%`, and +5.0 pp 4-bit, `6.0%` to `11.0%`).
 
 ### Stop-token qualification gate (mandatory)
 
@@ -313,19 +313,22 @@ Per-model raw results are in `baselines/results/`. Part A reports
 Part B reports **full pass rate**. Small splits carry wide error
 (Natural-60 state: 1 item = 2.8 pp; instruction: 1 item = 4.2 pp).
 
+> **Arm A2 prompt clarification:** Specifying `total_inr (a single plain integer only, never write a math formula or expression)` eliminated formula-leak JSON crashes on state rows.
+> `Dhīr-2B-Plus` Natural-60 JSON validity rose from ~44% to `86.1%`–`88.9%` (`13.9%` exact state for FP16/8-bit), and `Qwen3.5-2B` BF16 rose to `100.0%` JSON validity and `41.7%` exact state.
+
 ### v1 Synthetic (200 state + 200 instruction)
 
 | Model | Size | State exact | Mental-math | Instruction pass |
 |---|---|---|---|---|
 | Deterministic template parser | — | 100.0% (200/200) | 100.0% (200/200) | 0.0% (0/200) |
-| Stock Dhīr-2B | 4.07 GB | 15.5% (31/200) | 0.0% (0/200) | 33.0% (66/200) |
-| Dhīr-2B-Plus (FP16) | 4.07 GB | 32.0% (64/200) | 0.0% (0/200) | 44.5% (89/200) |
-| Dhīr-2B-Plus (8-bit) | 2.17 GB | 30.5% (61/200) | 0.0% (0/200) | 45.0% (90/200) |
+| Stock Dhīr-2B | 4.07 GB | 15.0% (30/200) | 0.0% (0/200) | 33.0% (66/200) |
+| Dhīr-2B-Plus (FP16) | 4.07 GB | 31.5% (63/200) | 0.0% (0/200) | 44.5% (89/200) |
+| Dhīr-2B-Plus (8-bit) | 2.17 GB | 32.5% (65/200) | 0.0% (0/200) | 45.0% (90/200) |
 | Dhīr-2B-Plus (4-bit mixed8) | 1.29 GB | 26.5% (53/200) | 0.0% (0/200) | 30.5% (61/200) |
-| Dhīr-2B-Plus (4-bit) | 1.15 GB | 19.0% (38/200) | 0.0% (0/200) | 23.0% (46/200) |
-| Qwen3.5-2B (BF16, no-think) | 4.45 GB | 14.5% (29/200) | 0.0% (0/200) | 53.5% (107/200) |
-| Qwen3.5-2B (4-bit, no-think) | 1.75 GB | 12.0% (24/200) | 0.0% (0/200) | 30.5% (61/200) |
-| Qwen3.5-9B (4-bit, no-think) | 5.98 GB | 77.5% (155/200) | 0.0% (0/200) | 47.0% (94/200) |
+| Dhīr-2B-Plus (4-bit) | 1.15 GB | 22.0% (44/200) | 0.0% (0/200) | 22.5% (45/200) |
+| Qwen3.5-2B (BF16, no-think) | 4.45 GB | 15.0% (30/200) | 0.0% (0/200) | 53.5% (107/200) |
+| Qwen3.5-2B (4-bit, no-think) | 1.75 GB | 12.5% (25/200) | 0.0% (0/200) | 30.5% (61/200) |
+| Qwen3.5-9B (4-bit, no-think) | 5.98 GB | 75.0% (150/200) | 0.0% (0/200) | 47.0% (94/200) |
 | GPT / Claude / Gemini | — | TBD | TBD | TBD |
 
 ### Natural-60 (36 state + 24 instruction)
@@ -333,13 +336,13 @@ Part B reports **full pass rate**. Small splits carry wide error
 | Model | Size | State exact | Mental-math | Instruction pass |
 |---|---|---|---|---|
 | Deterministic template parser | — | 0.0% (0/36) | 0.0% (0/36) | 0.0% (0/24) |
-| Stock Dhīr-2B | 4.07 GB | 13.9% (5/36) | 0.0% (0/36) | 8.3% (2/24) |
-| Dhīr-2B-Plus (FP16) | 4.07 GB | 5.6% (2/36) | 0.0% (0/36) | 66.7% (16/24) |
-| Dhīr-2B-Plus (8-bit) | 2.17 GB | 8.3% (3/36) | 0.0% (0/36) | 66.7% (16/24) |
-| Dhīr-2B-Plus (4-bit mixed8) | 1.29 GB | 0.0% (0/36) | 0.0% (0/36) | 45.8% (11/24) |
+| Stock Dhīr-2B | 4.07 GB | 8.3% (3/36) | 0.0% (0/36) | 8.3% (2/24) |
+| Dhīr-2B-Plus (FP16) | 4.07 GB | 13.9% (5/36) | 0.0% (0/36) | 66.7% (16/24) |
+| Dhīr-2B-Plus (8-bit) | 2.17 GB | 13.9% (5/36) | 0.0% (0/36) | 66.7% (16/24) |
+| Dhīr-2B-Plus (4-bit mixed8) | 1.29 GB | 8.3% (3/36) | 0.0% (0/36) | 45.8% (11/24) |
 | Dhīr-2B-Plus (4-bit) | 1.15 GB | 5.6% (2/36) | 0.0% (0/36) | 45.8% (11/24) |
-| Qwen3.5-2B (BF16, no-think) | 4.45 GB | 36.1% (13/36) | 0.0% (0/36) | 8.3% (2/24) |
-| Qwen3.5-2B (4-bit, no-think) | 1.75 GB | 19.4% (7/36) | 0.0% (0/36) | 4.2% (1/24) |
+| Qwen3.5-2B (BF16, no-think) | 4.45 GB | 41.7% (15/36) | 0.0% (0/36) | 8.3% (2/24) |
+| Qwen3.5-2B (4-bit, no-think) | 1.75 GB | 27.8% (10/36) | 0.0% (0/36) | 4.2% (1/24) |
 | Qwen3.5-9B (4-bit, no-think) | 5.98 GB | 80.6% (29/36) | 22.2% (8/36) | 41.7% (10/24) |
 | GPT / Claude / Gemini | — | TBD | TBD | TBD |
 
@@ -353,21 +356,21 @@ Frontier reference slots are empty. Fill them with
   schema on all 36 items). Its instruction shortcut (repeat a keyword and
   punctuation) scores **0.0%** everywhere. This shows the synthetic state
   split is solvable by templates and Natural-60 is not.
-- **Universal 4-bit Indic quantization cliff (`-17` to `-23` pts), fully
-  recovered by 8-bit MLX.** Standard 4-bit affine quantization severely
+- **Observed 4-bit quantization drop across Dhīr-2B-Plus and Qwen3.5-2B,
+  fully recovered by 8-bit MLX.** Standard 4-bit affine quantization severely
   degrades both 2B model families on Indic operational tasks:
-  - `Dhīr-2B-Plus` loses **21.5 pts** on `v1_synthetic` instructions (`44.5%`
-    FP16 to `23.0%` 4-bit), **20.8 pts** on Natural-60 instructions (`66.7%`
-    to `45.8%`), and **13.0 pts** on `v1_synthetic` state (`32.0%` to `19.0%`).
+  - `Dhīr-2B-Plus` loses **22.0 pts** on `v1_synthetic` instructions (`44.5%`
+    FP16 to `22.5%` 4-bit), **20.8 pts** on Natural-60 instructions (`66.7%`
+    to `45.8%`), and **9.5 pts** on `v1_synthetic` state (`31.5%` to `22.0%`).
     Keeping embeddings in 8-bit (`4-bit mixed8`, `1.29 GB`) only partially
     recovers `v1_synthetic` (`30.5%` inst, `26.5%` state) and leaves
-    Natural-60 at `45.8%` inst / `0.0%` state. **8-bit MLX (`2.17 GB`)**
+    Natural-60 at `45.8%` inst / `8.3%` state. **8-bit MLX (`2.17 GB`)**
     fully recovers FP16 performance: **`66.7%` (`16/24`)** Natural-60 inst,
-    **`45.0%` (`90/200`)** `v1_synthetic` inst, **`30.5%` (`61/200`)**
-    `v1_synthetic` state, and **`8.3%` (`3/36`)** Natural-60 state.
+    **`45.0%` (`90/200`)** `v1_synthetic` inst, **`32.5%` (`65/200`)**
+    `v1_synthetic` state, and **`13.9%` (`5/36`)** Natural-60 state.
   - `Qwen3.5-2B` (no-think) drops **23.0 pts** on `v1_synthetic` instructions
     (`53.5%` BF16 `107/200` at `4.45 GB` to `30.5%` 4-bit `61/200` at `1.75 GB`)
-    and **16.7 pts** on Natural-60 state (`36.1%` `13/36` to `19.4%` `7/36`),
+    and **13.9 pts** on Natural-60 state (`41.7%` `15/36` to `27.8%` `10/36`),
     while Natural-60 instruction drops from `8.3%` (`2/24`) to `4.2%` (`1/24`).
 - **Dhīr-2B-Plus (FP16 / 8-bit) leads on Natural-60 strict Devanagari
   instructions:** **`66.7%` (`16/24`)**, against **`41.7%` (`10/24`)** for
@@ -375,11 +378,11 @@ Frontier reference slots are empty. Fill them with
   BF16 (`+58.3` pp), and **`8.3%` (`2/24`)** for stock Dhīr-2B (`+58.3` pp).
   That is a 24-item split, so treat it as directional.
 - **2B models split on Natural-60 state vs. Devanagari instructions:**
-  `Qwen3.5-2B` BF16 reaches **`36.1%` (`13/36`)** on Natural-60 state
-  (`14.5%` `29/200` on `v1_synthetic` state, `53.5%` `107/200` on
+  `Qwen3.5-2B` BF16 reaches **`41.7%` (`15/36`)** on Natural-60 state
+  (`15.0%` `30/200` on `v1_synthetic` state, `53.5%` `107/200` on
   `v1_synthetic` inst) while failing Natural-60 Devanagari instructions
   (`2/24 = 8.3%`). `Dhīr-2B-Plus (8-bit)` does the inverse (`16/24 = 66.7%`
-  Natural-60 inst, `3/36 = 8.3%` Natural-60 state). Both trail
+  Natural-60 inst, `5/36 = 13.9%` Natural-60 state). Both trail
   `Qwen3.5-9B` (`29/36 = 80.6%`) on Natural-60 state tracking.
 - **Mental-math totals remain weak across every model (honest `Qwen3.5-9B`
   note):** `Qwen3.5-9B` gets **`8/36 (22.2%)`** on Natural-60 mental-math

@@ -8,7 +8,7 @@ SYSTEM = ("You are an order and request state tracker for Indian Hinglish chats.
           "cancellation, city/location change, and time-slot change across the conversation. When asked for "
           "the final state, output ONLY a single valid JSON object with exact keys: order_id, city, "
           "delivery_slot (morning|afternoon|evening), items (list of {name, qty, unit_price} with integer qty "
-          "and unit_price), and total_inr (integer sum of qty * unit_price).")
+          "and unit_price), and total_inr (a single plain integer only, never write a math formula or expression).")
 
 # (domain, order_id, city, slot, phenomena, [(user, assistant_or_None)...], items, aliases)
 S = []
