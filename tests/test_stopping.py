@@ -81,7 +81,7 @@ def test_mlx_gate_and_batch(monkeypatch, tmp_path):
     config.write_text('{"eos_token_id":12}')
     calls = []
 
-    def batch(model, tok, prompts, max_tokens, return_token_ids):
+    def batch(model, tok, prompts, max_tokens, return_token_ids, **kwargs):
         assert tok.eos_token_ids == {248044, 248046, 248047}
         assert max_tokens == 512 and return_token_ids
         calls.append(len(prompts))

@@ -15,6 +15,13 @@ from .normalization import (
     whole_word,
 )
 
+CITY_ALIASES = {"bangalore": "bengaluru"}
+
+
+def _canonical_city(value):
+    name = normalized(value)
+    return CITY_ALIASES.get(name, name)
+
 
 def _unique(pairs):
     obj = {}
@@ -137,7 +144,8 @@ def grade_state_output(raw, gold, aliases=None):
             item_exact=set(items) == expected,
         )
         for key in ("order_id", "city", "delivery_slot"):
-            if normalized(obj[key]) != normalized(gold[key]):
+            norm = _canonical_city if key == "city" else normalized
+            if norm(obj[key]) != norm(gold[key]):
                 result["reason"] = key
                 return result
         if not result["item_exact"]:

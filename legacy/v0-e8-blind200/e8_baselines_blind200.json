@@ -1,0 +1,74 @@
+{
+  "stock_dhir2b": {
+    "tag": "Stock-Dhir2B",
+    "state_ok": 0,
+    "state_n": 200,
+    "state_acc": 0.0,
+    "state_trunc": 0,
+    "state_reasons": {
+      "no_json": 153,
+      "bad_json": 46,
+      "keys_mismatch": 1
+    },
+    "inst_ok": 14,
+    "inst_n": 200,
+    "inst_acc": 7.0,
+    "inst_trunc": 0,
+    "inst_reasons": {
+      "script_leak": 106,
+      "bad_json": 71,
+      "exact_pass": 14,
+      "bullet_count": 3,
+      "has_forb": 2,
+      "bullet_prefix": 2
+    },
+    "combined": 3.5
+  },
+  "pre_e8_base": {
+    "tag": "PreE8-Base",
+    "state_ok": 2,
+    "state_n": 200,
+    "state_acc": 1.0,
+    "state_trunc": 0,
+    "state_reasons": {
+      "no_json": 136,
+      "bad_json": 53,
+      "items_values": 3,
+      "items_len": 2,
+      "slot": 2,
+      "exact_pass": 2
+    },
+    "inst_ok": 15,
+    "inst_n": 200,
+    "inst_acc": 7.5,
+    "inst_trunc": 0,
+    "inst_reasons": {
+      "script_leak": 92,
+      "bad_json": 72,
+      "exact_pass": 15,
+      "bullet_prefix": 13,
+      "has_forb": 7,
+      "bullet_count": 1
+    },
+    "combined": 4.25
+  },
+  "qwen35_9b_4bit_ref": {
+    "tag": "Qwen3.5-9B-4bit",
+    "state_ok": 0,
+    "state_n": 200,
+    "state_acc": 0.0,
+    "state_trunc": 0,
+    "state_reasons": {
+      "no_json": 200
+    },
+    "inst_ok": 0,
+    "inst_n": 200,
+    "inst_acc": 0.0,
+    "inst_trunc": 0,
+    "inst_reasons": {
+      "script_leak": 128,
+      "bad_json": 72
+    },
+    "combined": 0.0
+  }
+}

@@ -137,3 +137,13 @@ def test_reason():
 )
 def test_bad_answers(bad):
     assert not grade_state_output(bad, GOLD)["strict"]["schema_valid"]
+
+
+def test_city_aliases():
+    gold = dict(GOLD, city="Bengaluru")
+    bangalore_out = json.dumps(dict(GOLD, city="Bangalore"))
+    bengaluru_out = json.dumps(dict(GOLD, city="Bengaluru"))
+    assert grade_state_output(bangalore_out, gold)["strict"]["state_exact"]
+    assert grade_state_output(bengaluru_out, dict(GOLD, city="Bangalore"))["strict"][
+        "state_exact"
+    ]

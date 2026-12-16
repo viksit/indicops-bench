@@ -103,7 +103,12 @@ def local_outputs(args, rows, meta):
         )
     config = json.loads((path / "config.json").read_text())
     mlx = args.backend == "mlx"
+    mx = None
     if mlx:
+        try:
+            import mlx.core as mx
+        except ImportError:
+            mx = None
         import mlx_lm
 
         model, tok = mlx_lm.load(str(path), lazy=True)
@@ -152,7 +157,11 @@ def local_outputs(args, rows, meta):
                 prompts=encoded,
                 max_tokens=args.max_tokens,
                 return_token_ids=True,
+                completion_batch_size=args.batch_size,
+                prefill_batch_size=min(8, args.batch_size),
             )
+            if mx is not None:
+                mx.clear_cache()
             for prompt, tokens, raw in zip(
                 prompts, batch.token_ids, batch.texts, strict=True
             ):

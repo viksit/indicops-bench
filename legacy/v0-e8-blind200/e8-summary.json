@@ -1,0 +1,284 @@
+{
+  "base_pt_dir": "/Users/viksit/.local/share/research-lab/experiments/QML5/e7-geometry-ablation/winner-checkpoint-fp16",
+  "best_tag": "step90",
+  "baselines_blind200": {
+    "stock_dhir2b": {
+      "tag": "Stock-Dhir2B",
+      "state_ok": 0,
+      "state_n": 200,
+      "state_acc": 0.0,
+      "state_trunc": 0,
+      "state_reasons": {
+        "no_json": 153,
+        "bad_json": 46,
+        "keys_mismatch": 1
+      },
+      "inst_ok": 14,
+      "inst_n": 200,
+      "inst_acc": 7.0,
+      "inst_trunc": 0,
+      "inst_reasons": {
+        "script_leak": 106,
+        "bad_json": 71,
+        "exact_pass": 14,
+        "bullet_count": 3,
+        "has_forb": 2,
+        "bullet_prefix": 2
+      },
+      "combined": 3.5
+    },
+    "pre_e8_base": {
+      "tag": "PreE8-Base",
+      "state_ok": 2,
+      "state_n": 200,
+      "state_acc": 1.0,
+      "state_trunc": 0,
+      "state_reasons": {
+        "no_json": 136,
+        "bad_json": 53,
+        "items_values": 3,
+        "items_len": 2,
+        "slot": 2,
+        "exact_pass": 2
+      },
+      "inst_ok": 15,
+      "inst_n": 200,
+      "inst_acc": 7.5,
+      "inst_trunc": 0,
+      "inst_reasons": {
+        "script_leak": 92,
+        "bad_json": 72,
+        "exact_pass": 15,
+        "bullet_prefix": 13,
+        "has_forb": 7,
+        "bullet_count": 1
+      },
+      "combined": 4.25
+    },
+    "qwen35_9b_4bit_ref": {
+      "tag": "Qwen3.5-9B-4bit",
+      "state_ok": 0,
+      "state_n": 200,
+      "state_acc": 0.0,
+      "state_trunc": 0,
+      "state_reasons": {
+        "no_json": 200
+      },
+      "inst_ok": 0,
+      "inst_n": 200,
+      "inst_acc": 0.0,
+      "inst_trunc": 0,
+      "inst_reasons": {
+        "script_leak": 128,
+        "bad_json": 72
+      },
+      "combined": 0.0
+    }
+  },
+  "e8v2_blind200": {
+    "tag": "QML5-E8v2-FP16-BLIND200",
+    "state_ok": 66,
+    "state_n": 200,
+    "state_acc": 33.0,
+    "state_trunc": 0,
+    "state_reasons": {
+      "total_inr": 95,
+      "exact_pass": 66,
+      "items_len": 16,
+      "items_values": 16,
+      "slot": 4,
+      "bad_json": 2
+    },
+    "inst_ok": 192,
+    "inst_n": 200,
+    "inst_acc": 96.0,
+    "inst_trunc": 0,
+    "inst_reasons": {
+      "exact_pass": 192,
+      "has_forb": 5,
+      "missing_req": 2,
+      "word_count": 1
+    },
+    "combined": 64.5
+  },
+  "e8v2_blind200_state_breakdown": {
+    "exact_all_n": 66,
+    "exact_all_pct": 33.0,
+    "items_state_exact_n": 161,
+    "items_state_exact_pct": 80.5
+  },
+  "e8v2_canary_dev": {
+    "tag": "E8v2_merged_verify",
+    "math5_acc": 81,
+    "math5_trunc": 4,
+    "math5_avg_tok": 161.3,
+    "code_ok": 48,
+    "code_n": 89,
+    "code_acc": 53.93,
+    "code_trunc": 1,
+    "combined": 67.47,
+    "elapsed_sec": 2238.0
+  },
+  "eval_logs": [
+    {
+      "step": 0,
+      "e8_dev": {
+        "tag": "E8v2_dev_step0",
+        "state_ok": 0,
+        "state_n": 100,
+        "state_acc": 0.0,
+        "state_trunc": 0,
+        "state_reasons": {
+          "no_json": 70,
+          "bad_json": 26,
+          "total_inr": 1,
+          "items_len": 1,
+          "slot": 1,
+          "keys_mismatch": 1
+        },
+        "inst_ok": 3,
+        "inst_n": 100,
+        "inst_acc": 3.0,
+        "inst_trunc": 0,
+        "inst_reasons": {
+          "script_leak": 47,
+          "bad_json": 43,
+          "has_forb": 5,
+          "exact_pass": 3,
+          "bullet_prefix": 2
+        },
+        "combined": 1.5
+      },
+      "canary": {
+        "tag": "E8v2_dev_step0",
+        "math5_acc": 88,
+        "math5_trunc": 1,
+        "math5_avg_tok": 148.8,
+        "code_ok": 47,
+        "code_n": 89,
+        "code_acc": 52.81,
+        "code_trunc": 1,
+        "combined": 70.41,
+        "elapsed_sec": 80.9
+      }
+    },
+    {
+      "step": 30,
+      "e8_dev": {
+        "tag": "E8v2_dev_step30",
+        "state_ok": 26,
+        "state_n": 100,
+        "state_acc": 26.0,
+        "state_trunc": 0,
+        "state_reasons": {
+          "total_inr": 36,
+          "exact_pass": 26,
+          "items_len": 17,
+          "items_values": 13,
+          "city": 5,
+          "slot": 1
+        },
+        "inst_ok": 91,
+        "inst_n": 100,
+        "inst_acc": 91.0,
+        "inst_trunc": 0,
+        "inst_reasons": {
+          "exact_pass": 91,
+          "missing_req": 5,
+          "word_count": 2,
+          "has_forb": 2
+        },
+        "combined": 58.5
+      },
+      "canary": {
+        "tag": "E8v2_dev_step30",
+        "math5_acc": 78,
+        "math5_trunc": 1,
+        "math5_avg_tok": 152.2,
+        "code_ok": 48,
+        "code_n": 89,
+        "code_acc": 53.93,
+        "code_trunc": 1,
+        "combined": 65.97,
+        "elapsed_sec": 716.3
+      }
+    },
+    {
+      "step": 60,
+      "e8_dev": {
+        "tag": "E8v2_dev_step60",
+        "state_ok": 39,
+        "state_n": 100,
+        "state_acc": 39.0,
+        "state_trunc": 0,
+        "state_reasons": {
+          "total_inr": 44,
+          "exact_pass": 39,
+          "items_len": 11,
+          "items_values": 3,
+          "bad_json": 3
+        },
+        "inst_ok": 98,
+        "inst_n": 100,
+        "inst_acc": 98.0,
+        "inst_trunc": 0,
+        "inst_reasons": {
+          "exact_pass": 98,
+          "word_count": 2
+        },
+        "combined": 68.5
+      },
+      "canary": {
+        "tag": "E8v2_dev_step60",
+        "math5_acc": 79,
+        "math5_trunc": 3,
+        "math5_avg_tok": 159.0,
+        "code_ok": 47,
+        "code_n": 89,
+        "code_acc": 52.81,
+        "code_trunc": 1,
+        "combined": 65.91,
+        "elapsed_sec": 1418.3
+      }
+    },
+    {
+      "step": 90,
+      "e8_dev": {
+        "tag": "E8v2_dev_step90",
+        "state_ok": 46,
+        "state_n": 100,
+        "state_acc": 46.0,
+        "state_trunc": 0,
+        "state_reasons": {
+          "exact_pass": 46,
+          "total_inr": 39,
+          "items_len": 10,
+          "items_values": 3,
+          "bad_json": 2
+        },
+        "inst_ok": 99,
+        "inst_n": 100,
+        "inst_acc": 99.0,
+        "inst_trunc": 0,
+        "inst_reasons": {
+          "exact_pass": 99,
+          "word_count": 1
+        },
+        "combined": 72.5
+      },
+      "canary": {
+        "tag": "E8v2_dev_step90",
+        "math5_acc": 81,
+        "math5_trunc": 4,
+        "math5_avg_tok": 162.1,
+        "code_ok": 48,
+        "code_n": 89,
+        "code_acc": 53.93,
+        "code_trunc": 1,
+        "combined": 67.47,
+        "elapsed_sec": 2096.2
+      }
+    }
+  ],
+  "elapsed_sec": 2238.0
+}
