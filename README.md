@@ -226,9 +226,15 @@ required and forbidden whole words, word count, and supplied facts.
   Each result lists the wrappers removed.
 
 Strict and recovered scores are identical across all `v1_synthetic` and
-`natural60` splits for every baseline; `Qwen3.5-2B` only differs on
-`v0_legacy` state rows (where recovered parsing removes `<think>` or fence
-wrappers for +4.0 pp BF16, `20.0%` to `24.0%`, and +5.0 pp 4-bit, `6.0%` to `11.0%`).
+`natural60` splits for the `Dhīr-2B`, `Dhīr-5B-A1.7B`, and `Qwen3.5` baselines;
+`Qwen3.5-2B` only differs on `v0_legacy` state rows (where recovered parsing
+removes `<think>` or fence wrappers for +4.0 pp BF16, `20.0%` to `24.0%`, and
++5.0 pp 4-bit, `6.0%` to `11.0%`). By contrast, `sarvam-m (4-bit, no-think)`
+and `Krutrim-2-instruct (4-bit)` frequently wrap JSON outputs in Markdown
+`` ```json `` fences, creating large strict-vs-recovered gaps on `natural60`
+(`sarvam-m`: `5.6%` strict vs `83.3%` recovered state, `45.8%` vs `75.0%`
+instruction; `Krutrim-2-instruct`: `0.0%` vs `22.2%` state, `29.2%` vs `37.5%`
+instruction) and `v1_synthetic` instructions (`sarvam-m`: `59.0%` vs `91.5%`).
 
 ### Stop-token qualification gate (mandatory)
 
@@ -329,6 +335,11 @@ Part B reports **full pass rate**. Small splits carry wide error
 | Qwen3.5-2B (BF16, no-think) | 4.45 GB | 15.0% (30/200) | 0.0% (0/200) | 53.5% (107/200) |
 | Qwen3.5-2B (4-bit, no-think) | 1.75 GB | 12.5% (25/200) | 0.0% (0/200) | 30.5% (61/200) |
 | Qwen3.5-9B (4-bit, no-think) | 5.98 GB | 75.0% (150/200) | 0.0% (0/200) | 47.0% (94/200) |
+| Dhīr-5B-A1.7B (BF16) | 10.20 GB | 16.5% (33/200) | 0.0% (0/200) | 39.5% (79/200) |
+| Dhīr-5B-A1.7B (8-bit) | 5.42 GB | 17.5% (35/200) | 0.0% (0/200) | 42.5% (85/200) |
+| Dhīr-5B-A1.7B (4-bit) | 2.88 GB | 17.5% (35/200) | 0.0% (0/200) | 55.0% (110/200) |
+| Krutrim-2-instruct (4-bit) | 6.91 GB | 50.0% (100/200) | 0.0% (0/200) | 17.5% (35/200) |
+| sarvam-m (4-bit, no-think) | 13.28 GB | 69.5% (139/200) | 0.5% (1/200) | 59.0% (118/200) |
 | GPT / Claude / Gemini | — | TBD | TBD | TBD |
 
 ### Natural-60 (36 state + 24 instruction)
@@ -344,7 +355,14 @@ Part B reports **full pass rate**. Small splits carry wide error
 | Qwen3.5-2B (BF16, no-think) | 4.45 GB | 41.7% (15/36) | 0.0% (0/36) | 8.3% (2/24) |
 | Qwen3.5-2B (4-bit, no-think) | 1.75 GB | 27.8% (10/36) | 0.0% (0/36) | 4.2% (1/24) |
 | Qwen3.5-9B (4-bit, no-think) | 5.98 GB | 80.6% (29/36) | 22.2% (8/36) | 41.7% (10/24) |
+| Dhīr-5B-A1.7B (BF16) | 10.20 GB | 13.9% (5/36) | 2.8% (1/36) | 25.0% (6/24) |
+| Dhīr-5B-A1.7B (8-bit) | 5.42 GB | 16.7% (6/36) | 2.8% (1/36) | 20.8% (5/24) |
+| Dhīr-5B-A1.7B (4-bit) | 2.88 GB | 30.6% (11/36) | 5.6% (2/36) | 16.7% (4/24) |
+| Krutrim-2-instruct (4-bit) | 6.91 GB | 0.0% (0/36) | 0.0% (0/36) | 29.2% (7/24) |
+| sarvam-m (4-bit, no-think) | 13.28 GB | 5.6% (2/36) | 0.0% (0/36) | 45.8% (11/24) |
 | GPT / Claude / Gemini | — | TBD | TBD | TBD |
+
+> **Recovered-mode note for fence-wrapping Indian models:** `sarvam-m (4-bit, no-think)` wraps JSON responses in Markdown `` ```json `` fences (`34/36` `natural60/state`, `8/24` `natural60/instruction`, `67/200` `v1_synthetic/instruction`). Stripping one enclosing fence in recovered mode lifts `sarvam-m` to **`83.3%` (`30/36`)** on `natural60` state (`30.6%` `11/36` mental-math), **`75.0%` (`18/24`)** on `natural60` instruction, and **`91.5%` (`183/200`)** on `v1_synthetic` instruction. `Krutrim-2-instruct (4-bit)` similarly wraps all `36/36` `natural60` state outputs in `` ```json `` (`22.2%` `8/36` recovered state, `37.5%` `9/24` recovered instruction).
 
 Frontier reference slots are empty. Fill them with
 `eval.py --backend openai|anthropic`.
@@ -386,9 +404,39 @@ Frontier reference slots are empty. Fill them with
   `Qwen3.5-9B` (`29/36 = 80.6%`) on Natural-60 state tracking.
 - **Mental-math totals remain weak across every model (honest `Qwen3.5-9B`
   note):** `Qwen3.5-9B` gets **`8/36 (22.2%)`** on Natural-60 mental-math
-  totals and **`0/200 (0.0%)`** on `v1_synthetic` mental-math; every 2B model
+  totals and **`0/200 (0.0%)`** on `v1_synthetic` mental-math; `sarvam-m (4-bit)`
+  reaches **`11/36 (30.6%)`** on Natural-60 mental-math only in recovered mode
+  (`0.0%` strict due to fences, `0.5%` `1/200` on `v1_synthetic`); every 2B model
   scores `0.0%` on mental-math across both splits. Use `tool_total_exact` as
   the practical tier and keep arithmetic in a deterministic calculator/tool.
+- **Open Indian model showdown takeaways (all `860/860` stop-token qualified):**
+  - `Dhīr-2B-Plus (8-bit)` (`2.17 GB`) outperforms stock `Dhīr-5B-A1.7B` BF16
+    (`10.20 GB`) on `v1_synthetic` state (`32.5%` vs `16.5%`), `v1_synthetic`
+    instruction (`45.0%` vs `39.5%`), and `natural60` instruction (`66.7%` vs
+    `25.0%`). Stock `Dhīr-5B-A1.7B` has `97.2%` JSON validity on `natural60`
+    state, with `27/36` errors on `delivery_slot` values in BF16.
+  - **4-bit quantization on `Dhīr-5B-A1.7B` MoE is non-monotonic (3rd Indian
+    model family test):** Unlike the uniform `-20+ pp` 4-bit drop seen on dense
+    2B models (`Dhīr-2B-Plus`, `Qwen3.5-2B`), `Dhīr-5B-A1.7B` (with MLX `qwen3_moe`
+    keeping `mlp.gate` routers in 8-bit) rises on template/JSON adherence at
+    4-bit (`39.5%` BF16 to `55.0%` 4-bit on `v1_synthetic` instructions; `13.9%`
+    to `30.6%` on `natural60` state), while **pure Devanagari instruction pass
+    rates still degrade** (`25.0%` to `16.7%` on `natural60`, `50.5%` to `37.0%`
+    on `v0_legacy`).
+  - `Krutrim-2-instruct (4-bit)` (`12B`, `6.91 GB`) reaches `50.0%` (`100/200`) on
+    `v1_synthetic` state but drops to `17.5%` (`35/200`) on `v1_synthetic`
+    instructions and `22.2%` (`8/36`) recovered `natural60` state (`0.0%` strict
+    due to `` ```json `` fences).
+  - `sarvam-m (4-bit, no-think)` (`24B`, `13.28 GB`) is the strongest open
+    Indian model in **recovered** mode (`83.3%` `30/36` `natural60` state,
+    `75.0%` `18/24` `natural60` inst, `91.5%` `183/200` `v1_synthetic` inst),
+    ahead of `Qwen3.5-9B (4-bit)` on recovered `natural60` instruction (`+33.3 pp`)
+    and `natural60` state (`+2.7 pp`), but loses heavily under **strict** JSON
+    grading (`5.6%` `natural60` state) because it emits `` ```json `` fences.
+  - **Fail-closed candidate exclusions:** `bharatgenai/Param-1-2.9B-Instruct`
+    was skipped (`403` gated repo on HuggingFace); `bharatgenai/Param2-17B-A2.4B-Thinking`
+    was skipped (both `403` gated official repo and unsupported `param2moe`
+    architecture in `mlx-lm 0.32.2`).
 
 ### v0 legacy comparison (200 + 200)
 
@@ -403,6 +451,11 @@ Frontier reference slots are empty. Fill them with
 | Qwen3.5-2B (BF16, no-think) | 20.0% | 10.0% |
 | Qwen3.5-2B (4-bit, no-think) | 6.0% | 5.0% |
 | Qwen3.5-9B (4-bit, no-think) | 80.5% | 69.5% |
+| Dhīr-5B-A1.7B (BF16) | 1.0% | 50.5% |
+| Dhīr-5B-A1.7B (8-bit) | 1.0% | 49.0% |
+| Dhīr-5B-A1.7B (4-bit) | 0.0% | 37.0% |
+| Krutrim-2-instruct (4-bit) | 0.0% | 71.0% |
+| sarvam-m (4-bit, no-think) | 0.0% | 45.0% |
 
 The v0 state prompts end without an explicit "send the final JSON" turn.
 The Dhīr models answer with prose plus JSON, so strict parsing fails on all

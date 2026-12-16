@@ -580,7 +580,7 @@
             "Extra data: line 13 column 2 (char 227)": 1,
             "Expecting ',' delimiter: line 7 column 5 (char 149)": 1,
             "Extra data: line 13 column 4 (char 231)": 1,
-            "duplicate product \u092e\u0915\u094d\u0915\u093e (\u092e\u0915\u094d\u0915\u093e)": 1
+            "duplicate product मक्का (मक्का)": 1
           }
         },
         "recovered": {
@@ -617,7 +617,7 @@
             "Extra data: line 13 column 2 (char 227)": 1,
             "Expecting ',' delimiter: line 7 column 5 (char 149)": 1,
             "Extra data: line 13 column 4 (char 231)": 1,
-            "duplicate product \u092e\u0915\u094d\u0915\u093e (\u092e\u0915\u094d\u0915\u093e)": 1
+            "duplicate product मक्का (मक्का)": 1
           }
         }
       },
@@ -856,7 +856,7 @@
             "Extra data: line 13 column 2 (char 227)": 1,
             "Expecting ',' delimiter: line 7 column 5 (char 149)": 1,
             "Extra data: line 13 column 4 (char 231)": 1,
-            "duplicate product \u092e\u0915\u094d\u0915\u093e (\u092e\u0915\u094d\u0915\u093e)": 1
+            "duplicate product मक्का (मक्का)": 1
           }
         },
         "recovered": {
@@ -891,7 +891,7 @@
             "Extra data: line 13 column 2 (char 227)": 1,
             "Expecting ',' delimiter: line 7 column 5 (char 149)": 1,
             "Extra data: line 13 column 4 (char 231)": 1,
-            "duplicate product \u092e\u0915\u094d\u0915\u093e (\u092e\u0915\u094d\u0915\u093e)": 1
+            "duplicate product मक्का (मक्का)": 1
           }
         }
       },
@@ -2398,6 +2398,1408 @@
             "missing required word": 19,
             "word count": 10,
             "script": 1
+          }
+        }
+      }
+    }
+  },
+  "Dhir-5B-A1.7B (BF16)": {
+    "stop_token_ids": [
+      1,
+      12
+    ],
+    "qualification": {
+      "survived": 860,
+      "total": 860
+    },
+    "summary": {
+      "v1_synthetic/state": {
+        "count": 200,
+        "truncated": 1,
+        "strict": {
+          "json_valid": 0.61,
+          "schema_valid": 0.565,
+          "state_exact": 0.165,
+          "tool_total_exact": 0.165,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.215,
+          "item_precision": 0.41666666666666663,
+          "item_recall": 0.36833333333333335,
+          "item_f1": 0.3828333333333333,
+          "item_exact": 0.165,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "items": 80,
+            "Expecting ',' delimiter: line 1 column 86 (char 85)": 6,
+            "Expecting ',' delimiter: line 1 column 80 (char 79)": 11,
+            "Expecting ',' delimiter: line 1 column 79 (char 78)": 3,
+            "mental_math_exact": 33,
+            "Expecting ',' delimiter: line 1 column 81 (char 80)": 10,
+            "duplicate product pumpkin": 1,
+            "Expecting ',' delimiter: line 1 column 78 (char 77)": 3,
+            "Expecting ',' delimiter: line 1 column 84 (char 83)": 6,
+            "Expecting ',' delimiter: line 1 column 85 (char 84)": 5,
+            "Expecting ',' delimiter: line 1 column 77 (char 76)": 1,
+            "items[0] keys": 7,
+            "Expecting ',' delimiter: line 1 column 83 (char 82)": 5,
+            "Expecting ',' delimiter: line 1 column 82 (char 81)": 10,
+            "Expecting ',' delimiter: line 1 column 128 (char 127)": 1,
+            "Expecting ',' delimiter: line 1 column 129 (char 128)": 1,
+            "Expecting ',' delimiter: line 1 column 87 (char 86)": 2,
+            "Expecting ',' delimiter: line 1 column 136 (char 135)": 1,
+            "Expecting ',' delimiter: line 1 column 89 (char 88)": 1,
+            "Expecting property name enclosed in double quotes: line 1 column 122 (char 121)": 1,
+            "Expecting ',' delimiter: line 1 column 164 (char 163)": 1,
+            "delivery_slot value": 1,
+            "Expecting ',' delimiter: line 1 column 113 (char 112)": 1,
+            "Expecting ',' delimiter: line 1 column 121 (char 120)": 1,
+            "Expecting ',' delimiter: line 1 column 114 (char 113)": 1,
+            "Expecting ',' delimiter: line 1 column 115 (char 114)": 1,
+            "Expecting ',' delimiter: line 1 column 88 (char 87)": 3,
+            "Expecting ',' delimiter: line 1 column 122 (char 121)": 1,
+            "Expecting ',' delimiter: line 1 column 90 (char 89)": 1,
+            "Expecting ',' delimiter: line 1 column 118 (char 117)": 1
+          }
+        },
+        "recovered": {
+          "json_valid": 0.61,
+          "schema_valid": 0.565,
+          "state_exact": 0.165,
+          "tool_total_exact": 0.165,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.215,
+          "item_precision": 0.41666666666666663,
+          "item_recall": 0.36833333333333335,
+          "item_f1": 0.3828333333333333,
+          "item_exact": 0.165,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "items": 80,
+            "Expecting ',' delimiter: line 1 column 86 (char 85)": 6,
+            "Expecting ',' delimiter: line 1 column 80 (char 79)": 11,
+            "Expecting ',' delimiter: line 1 column 79 (char 78)": 3,
+            "mental_math_exact": 33,
+            "Expecting ',' delimiter: line 1 column 81 (char 80)": 10,
+            "duplicate product pumpkin": 1,
+            "Expecting ',' delimiter: line 1 column 78 (char 77)": 3,
+            "Expecting ',' delimiter: line 1 column 84 (char 83)": 6,
+            "Expecting ',' delimiter: line 1 column 85 (char 84)": 5,
+            "Expecting ',' delimiter: line 1 column 77 (char 76)": 1,
+            "items[0] keys": 7,
+            "Expecting ',' delimiter: line 1 column 83 (char 82)": 5,
+            "Expecting ',' delimiter: line 1 column 82 (char 81)": 10,
+            "Expecting ',' delimiter: line 1 column 128 (char 127)": 1,
+            "Expecting ',' delimiter: line 1 column 129 (char 128)": 1,
+            "Expecting ',' delimiter: line 1 column 87 (char 86)": 2,
+            "Expecting ',' delimiter: line 1 column 136 (char 135)": 1,
+            "Expecting ',' delimiter: line 1 column 89 (char 88)": 1,
+            "Expecting property name enclosed in double quotes: line 1 column 122 (char 121)": 1,
+            "Expecting ',' delimiter: line 1 column 164 (char 163)": 1,
+            "delivery_slot value": 1,
+            "Expecting ',' delimiter: line 1 column 113 (char 112)": 1,
+            "Expecting ',' delimiter: line 1 column 121 (char 120)": 1,
+            "Expecting ',' delimiter: line 1 column 114 (char 113)": 1,
+            "Expecting ',' delimiter: line 1 column 115 (char 114)": 1,
+            "Expecting ',' delimiter: line 1 column 88 (char 87)": 3,
+            "Expecting ',' delimiter: line 1 column 122 (char 121)": 1,
+            "Expecting ',' delimiter: line 1 column 90 (char 89)": 1,
+            "Expecting ',' delimiter: line 1 column 118 (char 117)": 1
+          }
+        }
+      },
+      "v1_synthetic/instruction": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.555,
+          "script_lexical_ok": 0.925,
+          "facts_ok": 0.81,
+          "passed": 0.395,
+          "reasons": {
+            "pass": 79,
+            "missing fact": 32,
+            "format or count": 83,
+            "word count": 6
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.555,
+          "script_lexical_ok": 0.925,
+          "facts_ok": 0.81,
+          "passed": 0.395,
+          "reasons": {
+            "pass": 79,
+            "missing fact": 32,
+            "format or count": 83,
+            "word count": 6
+          }
+        }
+      },
+      "natural60/state": {
+        "count": 36,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.9722222222222222,
+          "schema_valid": 0.2222222222222222,
+          "state_exact": 0.1388888888888889,
+          "tool_total_exact": 0.1388888888888889,
+          "mental_math_exact": 0.027777777777777776,
+          "sorted_exact": 0.05555555555555555,
+          "item_precision": 0.1898148148148148,
+          "item_recall": 0.19444444444444445,
+          "item_f1": 0.19074074074074077,
+          "item_exact": 0.1388888888888889,
+          "conditional_arithmetic": 0.2,
+          "reasons": {
+            "items": 3,
+            "delivery_slot value": 27,
+            "Expecting value: line 1 column 1 (char 0)": 1,
+            "mental_math_exact": 4,
+            "sorted_exact": 1
+          }
+        },
+        "recovered": {
+          "json_valid": 0.9722222222222222,
+          "schema_valid": 0.2222222222222222,
+          "state_exact": 0.1388888888888889,
+          "tool_total_exact": 0.1388888888888889,
+          "mental_math_exact": 0.027777777777777776,
+          "sorted_exact": 0.05555555555555555,
+          "item_precision": 0.1898148148148148,
+          "item_recall": 0.19444444444444445,
+          "item_f1": 0.19074074074074077,
+          "item_exact": 0.1388888888888889,
+          "conditional_arithmetic": 0.2,
+          "reasons": {
+            "items": 3,
+            "delivery_slot value": 27,
+            "Expecting value: line 1 column 1 (char 0)": 1,
+            "mental_math_exact": 4,
+            "sorted_exact": 1
+          }
+        }
+      },
+      "natural60/instruction": {
+        "count": 24,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.75,
+          "script_lexical_ok": 0.3333333333333333,
+          "facts_ok": 0.875,
+          "passed": 0.25,
+          "reasons": {
+            "pass": 6,
+            "script": 5,
+            "missing required word": 4,
+            "format or count": 5,
+            "missing fact": 2,
+            "forbidden word": 1,
+            "short line": 1
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.75,
+          "script_lexical_ok": 0.3333333333333333,
+          "facts_ok": 0.875,
+          "passed": 0.25,
+          "reasons": {
+            "pass": 6,
+            "script": 5,
+            "missing required word": 4,
+            "format or count": 5,
+            "missing fact": 2,
+            "forbidden word": 1,
+            "short line": 1
+          }
+        }
+      },
+      "v0_legacy/state": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.02,
+          "schema_valid": 0.015,
+          "state_exact": 0.01,
+          "tool_total_exact": 0.01,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.01,
+          "item_precision": 0.013333333333333332,
+          "item_recall": 0.015,
+          "item_f1": 0.013999999999999999,
+          "item_exact": 0.01,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "Expecting value: line 1 column 1 (char 0)": 196,
+            "mental_math_exact": 2,
+            "root keys": 1,
+            "items": 1
+          }
+        },
+        "recovered": {
+          "json_valid": 0.02,
+          "schema_valid": 0.015,
+          "state_exact": 0.01,
+          "tool_total_exact": 0.01,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.01,
+          "item_precision": 0.013333333333333332,
+          "item_recall": 0.015,
+          "item_f1": 0.013999999999999999,
+          "item_exact": 0.01,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "Expecting value: line 1 column 1 (char 0)": 196,
+            "mental_math_exact": 2,
+            "root keys": 1,
+            "items": 1
+          }
+        }
+      },
+      "v0_legacy/instruction": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.8,
+          "script_lexical_ok": 0.545,
+          "facts_ok": 1.0,
+          "passed": 0.505,
+          "reasons": {
+            "pass": 101,
+            "missing required word": 57,
+            "short line": 9,
+            "format or count": 27,
+            "word count": 4,
+            "forbidden word": 2
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.8,
+          "script_lexical_ok": 0.545,
+          "facts_ok": 1.0,
+          "passed": 0.505,
+          "reasons": {
+            "pass": 101,
+            "missing required word": 57,
+            "short line": 9,
+            "format or count": 27,
+            "word count": 4,
+            "forbidden word": 2
+          }
+        }
+      }
+    }
+  },
+  "Dhir-5B-A1.7B (8-bit)": {
+    "stop_token_ids": [
+      1,
+      12
+    ],
+    "qualification": {
+      "survived": 860,
+      "total": 860
+    },
+    "summary": {
+      "v1_synthetic/state": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.73,
+          "schema_valid": 0.705,
+          "state_exact": 0.175,
+          "tool_total_exact": 0.175,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.3,
+          "item_precision": 0.5058333333333334,
+          "item_recall": 0.435,
+          "item_f1": 0.45466666666666666,
+          "item_exact": 0.175,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "items": 106,
+            "Expecting ',' delimiter: line 1 column 80 (char 79)": 8,
+            "mental_math_exact": 35,
+            "Expecting ',' delimiter: line 1 column 81 (char 80)": 6,
+            "Expecting ',' delimiter: line 1 column 82 (char 81)": 6,
+            "Expecting ',' delimiter: line 1 column 78 (char 77)": 1,
+            "Expecting ',' delimiter: line 1 column 84 (char 83)": 3,
+            "Expecting ',' delimiter: line 1 column 85 (char 84)": 3,
+            "Expecting ',' delimiter: line 1 column 119 (char 118)": 2,
+            "Expecting ',' delimiter: line 1 column 86 (char 85)": 2,
+            "Expecting ',' delimiter: line 1 column 77 (char 76)": 1,
+            "Expecting ',' delimiter: line 1 column 110 (char 109)": 1,
+            "Expecting ',' delimiter: line 1 column 128 (char 127)": 1,
+            "Expecting ',' delimiter: line 1 column 87 (char 86)": 1,
+            "items[0] keys": 3,
+            "Expecting ',' delimiter: line 1 column 136 (char 135)": 1,
+            "Expecting ',' delimiter: line 1 column 89 (char 88)": 1,
+            "Expecting ',' delimiter: line 1 column 124 (char 123)": 1,
+            "Expecting ',' delimiter: line 1 column 83 (char 82)": 3,
+            "Expecting ',' delimiter: line 1 column 170 (char 169)": 1,
+            "delivery_slot value": 2,
+            "Expecting ',' delimiter: line 1 column 113 (char 112)": 1,
+            "Expecting ',' delimiter: line 1 column 121 (char 120)": 1,
+            "Expecting ',' delimiter: line 1 column 167 (char 166)": 1,
+            "Expecting ',' delimiter: line 1 column 79 (char 78)": 2,
+            "Expecting property name enclosed in double quotes: line 1 column 119 (char 118)": 1,
+            "Expecting ',' delimiter: line 1 column 114 (char 113)": 1,
+            "Expecting ',' delimiter: line 1 column 115 (char 114)": 1,
+            "Expecting ',' delimiter: line 1 column 88 (char 87)": 2,
+            "Expecting ',' delimiter: line 1 column 90 (char 89)": 1,
+            "Expecting ',' delimiter: line 1 column 118 (char 117)": 1
+          }
+        },
+        "recovered": {
+          "json_valid": 0.73,
+          "schema_valid": 0.705,
+          "state_exact": 0.175,
+          "tool_total_exact": 0.175,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.3,
+          "item_precision": 0.5058333333333334,
+          "item_recall": 0.435,
+          "item_f1": 0.45466666666666666,
+          "item_exact": 0.175,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "items": 106,
+            "Expecting ',' delimiter: line 1 column 80 (char 79)": 8,
+            "mental_math_exact": 35,
+            "Expecting ',' delimiter: line 1 column 81 (char 80)": 6,
+            "Expecting ',' delimiter: line 1 column 82 (char 81)": 6,
+            "Expecting ',' delimiter: line 1 column 78 (char 77)": 1,
+            "Expecting ',' delimiter: line 1 column 84 (char 83)": 3,
+            "Expecting ',' delimiter: line 1 column 85 (char 84)": 3,
+            "Expecting ',' delimiter: line 1 column 119 (char 118)": 2,
+            "Expecting ',' delimiter: line 1 column 86 (char 85)": 2,
+            "Expecting ',' delimiter: line 1 column 77 (char 76)": 1,
+            "Expecting ',' delimiter: line 1 column 110 (char 109)": 1,
+            "Expecting ',' delimiter: line 1 column 128 (char 127)": 1,
+            "Expecting ',' delimiter: line 1 column 87 (char 86)": 1,
+            "items[0] keys": 3,
+            "Expecting ',' delimiter: line 1 column 136 (char 135)": 1,
+            "Expecting ',' delimiter: line 1 column 89 (char 88)": 1,
+            "Expecting ',' delimiter: line 1 column 124 (char 123)": 1,
+            "Expecting ',' delimiter: line 1 column 83 (char 82)": 3,
+            "Expecting ',' delimiter: line 1 column 170 (char 169)": 1,
+            "delivery_slot value": 2,
+            "Expecting ',' delimiter: line 1 column 113 (char 112)": 1,
+            "Expecting ',' delimiter: line 1 column 121 (char 120)": 1,
+            "Expecting ',' delimiter: line 1 column 167 (char 166)": 1,
+            "Expecting ',' delimiter: line 1 column 79 (char 78)": 2,
+            "Expecting property name enclosed in double quotes: line 1 column 119 (char 118)": 1,
+            "Expecting ',' delimiter: line 1 column 114 (char 113)": 1,
+            "Expecting ',' delimiter: line 1 column 115 (char 114)": 1,
+            "Expecting ',' delimiter: line 1 column 88 (char 87)": 2,
+            "Expecting ',' delimiter: line 1 column 90 (char 89)": 1,
+            "Expecting ',' delimiter: line 1 column 118 (char 117)": 1
+          }
+        }
+      },
+      "v1_synthetic/instruction": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.585,
+          "script_lexical_ok": 0.95,
+          "facts_ok": 0.81,
+          "passed": 0.425,
+          "reasons": {
+            "pass": 85,
+            "missing fact": 31,
+            "format or count": 81,
+            "forbidden word": 1,
+            "word count": 2
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.585,
+          "script_lexical_ok": 0.95,
+          "facts_ok": 0.81,
+          "passed": 0.425,
+          "reasons": {
+            "pass": 85,
+            "missing fact": 31,
+            "format or count": 81,
+            "forbidden word": 1,
+            "word count": 2
+          }
+        }
+      },
+      "natural60/state": {
+        "count": 36,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.9722222222222222,
+          "schema_valid": 0.2777777777777778,
+          "state_exact": 0.16666666666666666,
+          "tool_total_exact": 0.16666666666666666,
+          "mental_math_exact": 0.027777777777777776,
+          "sorted_exact": 0.08333333333333333,
+          "item_precision": 0.2361111111111111,
+          "item_recall": 0.24074074074074073,
+          "item_f1": 0.23703703703703705,
+          "item_exact": 0.16666666666666666,
+          "conditional_arithmetic": 0.16666666666666666,
+          "reasons": {
+            "items": 4,
+            "delivery_slot value": 25,
+            "mental_math_exact": 5,
+            "Expecting value: line 1 column 1 (char 0)": 1,
+            "sorted_exact": 1
+          }
+        },
+        "recovered": {
+          "json_valid": 0.9722222222222222,
+          "schema_valid": 0.2777777777777778,
+          "state_exact": 0.16666666666666666,
+          "tool_total_exact": 0.16666666666666666,
+          "mental_math_exact": 0.027777777777777776,
+          "sorted_exact": 0.08333333333333333,
+          "item_precision": 0.2361111111111111,
+          "item_recall": 0.24074074074074073,
+          "item_f1": 0.23703703703703705,
+          "item_exact": 0.16666666666666666,
+          "conditional_arithmetic": 0.16666666666666666,
+          "reasons": {
+            "items": 4,
+            "delivery_slot value": 25,
+            "mental_math_exact": 5,
+            "Expecting value: line 1 column 1 (char 0)": 1,
+            "sorted_exact": 1
+          }
+        }
+      },
+      "natural60/instruction": {
+        "count": 24,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.7083333333333334,
+          "script_lexical_ok": 0.3333333333333333,
+          "facts_ok": 0.7916666666666666,
+          "passed": 0.20833333333333334,
+          "reasons": {
+            "pass": 5,
+            "script": 4,
+            "missing required word": 4,
+            "format or count": 5,
+            "missing fact": 3,
+            "forbidden word": 1,
+            "short line": 2
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.7083333333333334,
+          "script_lexical_ok": 0.3333333333333333,
+          "facts_ok": 0.7916666666666666,
+          "passed": 0.20833333333333334,
+          "reasons": {
+            "pass": 5,
+            "script": 4,
+            "missing required word": 4,
+            "format or count": 5,
+            "missing fact": 3,
+            "forbidden word": 1,
+            "short line": 2
+          }
+        }
+      },
+      "v0_legacy/state": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.02,
+          "schema_valid": 0.015,
+          "state_exact": 0.01,
+          "tool_total_exact": 0.01,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.015,
+          "item_precision": 0.0125,
+          "item_recall": 0.0125,
+          "item_f1": 0.0125,
+          "item_exact": 0.01,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "Expecting value: line 1 column 1 (char 0)": 196,
+            "mental_math_exact": 2,
+            "root keys": 1,
+            "items": 1
+          }
+        },
+        "recovered": {
+          "json_valid": 0.02,
+          "schema_valid": 0.015,
+          "state_exact": 0.01,
+          "tool_total_exact": 0.01,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.015,
+          "item_precision": 0.0125,
+          "item_recall": 0.0125,
+          "item_f1": 0.0125,
+          "item_exact": 0.01,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "Expecting value: line 1 column 1 (char 0)": 196,
+            "mental_math_exact": 2,
+            "root keys": 1,
+            "items": 1
+          }
+        }
+      },
+      "v0_legacy/instruction": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.79,
+          "script_lexical_ok": 0.525,
+          "facts_ok": 1.0,
+          "passed": 0.49,
+          "reasons": {
+            "pass": 98,
+            "missing required word": 57,
+            "short line": 9,
+            "format or count": 26,
+            "word count": 7,
+            "forbidden word": 3
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.79,
+          "script_lexical_ok": 0.525,
+          "facts_ok": 1.0,
+          "passed": 0.49,
+          "reasons": {
+            "pass": 98,
+            "missing required word": 57,
+            "short line": 9,
+            "format or count": 26,
+            "word count": 7,
+            "forbidden word": 3
+          }
+        }
+      }
+    }
+  },
+  "Dhir-5B-A1.7B (4-bit)": {
+    "stop_token_ids": [
+      1,
+      12
+    ],
+    "qualification": {
+      "survived": 860,
+      "total": 860
+    },
+    "summary": {
+      "v1_synthetic/state": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.875,
+          "schema_valid": 0.855,
+          "state_exact": 0.175,
+          "tool_total_exact": 0.175,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.38,
+          "item_precision": 0.58125,
+          "item_recall": 0.4933333333333333,
+          "item_f1": 0.5227857142857143,
+          "item_exact": 0.185,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "mental_math_exact": 35,
+            "items": 131,
+            "city": 1,
+            "Expecting ',' delimiter: line 1 column 84 (char 83)": 1,
+            "Expecting ',' delimiter: line 1 column 119 (char 118)": 2,
+            "Expecting property name enclosed in double quotes: line 1 column 112 (char 111)": 1,
+            "Expecting ',' delimiter: line 1 column 121 (char 120)": 1,
+            "Expecting ',' delimiter: line 1 column 182 (char 181)": 1,
+            "delivery_slot": 4,
+            "items[0] keys": 1,
+            "Expecting ',' delimiter: line 1 column 120 (char 119)": 4,
+            "Expecting ',' delimiter: line 1 column 177 (char 176)": 1,
+            "root keys": 3,
+            "Expecting ',' delimiter: line 1 column 124 (char 123)": 1,
+            "Expecting ',' delimiter: line 1 column 118 (char 117)": 3,
+            "Expecting property name enclosed in double quotes: line 1 column 119 (char 118)": 3,
+            "Expecting property name enclosed in double quotes: line 1 column 117 (char 116)": 1,
+            "Extra data: line 1 column 189 (char 188)": 1,
+            "Expecting ',' delimiter: line 1 column 163 (char 162)": 1,
+            "Expecting ',' delimiter: line 1 column 115 (char 114)": 1,
+            "Expecting ',' delimiter: line 1 column 114 (char 113)": 1,
+            "Extra data: line 1 column 186 (char 185)": 1,
+            "Expecting ',' delimiter: line 1 column 116 (char 115)": 1
+          }
+        },
+        "recovered": {
+          "json_valid": 0.875,
+          "schema_valid": 0.855,
+          "state_exact": 0.175,
+          "tool_total_exact": 0.175,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.38,
+          "item_precision": 0.58125,
+          "item_recall": 0.4933333333333333,
+          "item_f1": 0.5227857142857143,
+          "item_exact": 0.185,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "mental_math_exact": 35,
+            "items": 131,
+            "city": 1,
+            "Expecting ',' delimiter: line 1 column 84 (char 83)": 1,
+            "Expecting ',' delimiter: line 1 column 119 (char 118)": 2,
+            "Expecting property name enclosed in double quotes: line 1 column 112 (char 111)": 1,
+            "Expecting ',' delimiter: line 1 column 121 (char 120)": 1,
+            "Expecting ',' delimiter: line 1 column 182 (char 181)": 1,
+            "delivery_slot": 4,
+            "items[0] keys": 1,
+            "Expecting ',' delimiter: line 1 column 120 (char 119)": 4,
+            "Expecting ',' delimiter: line 1 column 177 (char 176)": 1,
+            "root keys": 3,
+            "Expecting ',' delimiter: line 1 column 124 (char 123)": 1,
+            "Expecting ',' delimiter: line 1 column 118 (char 117)": 3,
+            "Expecting property name enclosed in double quotes: line 1 column 119 (char 118)": 3,
+            "Expecting property name enclosed in double quotes: line 1 column 117 (char 116)": 1,
+            "Extra data: line 1 column 189 (char 188)": 1,
+            "Expecting ',' delimiter: line 1 column 163 (char 162)": 1,
+            "Expecting ',' delimiter: line 1 column 115 (char 114)": 1,
+            "Expecting ',' delimiter: line 1 column 114 (char 113)": 1,
+            "Extra data: line 1 column 186 (char 185)": 1,
+            "Expecting ',' delimiter: line 1 column 116 (char 115)": 1
+          }
+        }
+      },
+      "v1_synthetic/instruction": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.8,
+          "script_lexical_ok": 0.935,
+          "facts_ok": 0.735,
+          "passed": 0.55,
+          "reasons": {
+            "pass": 110,
+            "missing fact": 47,
+            "format or count": 36,
+            "title or keys": 2,
+            "script": 3,
+            "word count": 1,
+            "Expecting ',' delimiter: line 5 column 5 (char 137)": 1
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.8,
+          "script_lexical_ok": 0.935,
+          "facts_ok": 0.735,
+          "passed": 0.55,
+          "reasons": {
+            "pass": 110,
+            "missing fact": 47,
+            "format or count": 36,
+            "title or keys": 2,
+            "script": 3,
+            "word count": 1,
+            "Expecting ',' delimiter: line 5 column 5 (char 137)": 1
+          }
+        }
+      },
+      "natural60/state": {
+        "count": 36,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.9722222222222222,
+          "schema_valid": 0.3888888888888889,
+          "state_exact": 0.3055555555555556,
+          "tool_total_exact": 0.3055555555555556,
+          "mental_math_exact": 0.05555555555555555,
+          "sorted_exact": 0.16666666666666666,
+          "item_precision": 0.3472222222222222,
+          "item_recall": 0.3472222222222222,
+          "item_f1": 0.3425925925925926,
+          "item_exact": 0.3055555555555556,
+          "conditional_arithmetic": 0.18181818181818182,
+          "reasons": {
+            "mental_math_exact": 9,
+            "delivery_slot value": 21,
+            "pass": 2,
+            "Expecting value: line 1 column 1 (char 0)": 1,
+            "items": 3
+          }
+        },
+        "recovered": {
+          "json_valid": 0.9722222222222222,
+          "schema_valid": 0.3888888888888889,
+          "state_exact": 0.3055555555555556,
+          "tool_total_exact": 0.3055555555555556,
+          "mental_math_exact": 0.05555555555555555,
+          "sorted_exact": 0.16666666666666666,
+          "item_precision": 0.3472222222222222,
+          "item_recall": 0.3472222222222222,
+          "item_f1": 0.3425925925925926,
+          "item_exact": 0.3055555555555556,
+          "conditional_arithmetic": 0.18181818181818182,
+          "reasons": {
+            "mental_math_exact": 9,
+            "delivery_slot value": 21,
+            "pass": 2,
+            "Expecting value: line 1 column 1 (char 0)": 1,
+            "items": 3
+          }
+        }
+      },
+      "natural60/instruction": {
+        "count": 24,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.7083333333333334,
+          "script_lexical_ok": 0.20833333333333334,
+          "facts_ok": 0.8333333333333334,
+          "passed": 0.16666666666666666,
+          "reasons": {
+            "pass": 4,
+            "script": 6,
+            "missing required word": 6,
+            "format or count": 4,
+            "short line": 2,
+            "missing fact": 1,
+            "word count": 1
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.7083333333333334,
+          "script_lexical_ok": 0.20833333333333334,
+          "facts_ok": 0.8333333333333334,
+          "passed": 0.16666666666666666,
+          "reasons": {
+            "pass": 4,
+            "script": 6,
+            "missing required word": 6,
+            "format or count": 4,
+            "short line": 2,
+            "missing fact": 1,
+            "word count": 1
+          }
+        }
+      },
+      "v0_legacy/state": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.0,
+          "schema_valid": 0.0,
+          "state_exact": 0.0,
+          "tool_total_exact": 0.0,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.0,
+          "item_precision": 0.0,
+          "item_recall": 0.0,
+          "item_f1": 0.0,
+          "item_exact": 0.0,
+          "conditional_arithmetic": null,
+          "reasons": {
+            "Expecting value: line 1 column 1 (char 0)": 200
+          }
+        },
+        "recovered": {
+          "json_valid": 0.0,
+          "schema_valid": 0.0,
+          "state_exact": 0.0,
+          "tool_total_exact": 0.0,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.0,
+          "item_precision": 0.0,
+          "item_recall": 0.0,
+          "item_f1": 0.0,
+          "item_exact": 0.0,
+          "conditional_arithmetic": null,
+          "reasons": {
+            "Expecting value: line 1 column 1 (char 0)": 200
+          }
+        }
+      },
+      "v0_legacy/instruction": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.64,
+          "script_lexical_ok": 0.42,
+          "facts_ok": 1.0,
+          "passed": 0.37,
+          "reasons": {
+            "short line": 32,
+            "pass": 74,
+            "missing required word": 49,
+            "format or count": 31,
+            "script": 4,
+            "word count": 9,
+            "forbidden word": 1
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.64,
+          "script_lexical_ok": 0.42,
+          "facts_ok": 1.0,
+          "passed": 0.37,
+          "reasons": {
+            "short line": 32,
+            "pass": 74,
+            "missing required word": 49,
+            "format or count": 31,
+            "script": 4,
+            "word count": 9,
+            "forbidden word": 1
+          }
+        }
+      }
+    }
+  },
+  "Krutrim-2-instruct (4-bit)": {
+    "stop_token_ids": [
+      2
+    ],
+    "qualification": {
+      "survived": 860,
+      "total": 860
+    },
+    "summary": {
+      "v1_synthetic/state": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.6,
+          "schema_valid": 0.555,
+          "state_exact": 0.5,
+          "tool_total_exact": 0.5,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.215,
+          "item_precision": 0.5383333333333333,
+          "item_recall": 0.5383333333333333,
+          "item_f1": 0.5383333333333333,
+          "item_exact": 0.505,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "Expecting value: line 1 column 213 (char 212)": 4,
+            "mental_math_exact": 100,
+            "Expecting value: line 1 column 172 (char 171)": 1,
+            "Expecting ',' delimiter: line 1 column 219 (char 218)": 7,
+            "Expecting ',' delimiter: line 1 column 216 (char 215)": 4,
+            "Expecting value: line 1 column 208 (char 207)": 2,
+            "Expecting ',' delimiter: line 1 column 214 (char 213)": 6,
+            "Expecting ',' delimiter: line 1 column 221 (char 220)": 5,
+            "items": 10,
+            "Expecting value: line 1 column 210 (char 209)": 3,
+            "Expecting ',' delimiter: line 1 column 213 (char 212)": 1,
+            "Expecting value: line 1 column 215 (char 214)": 3,
+            "Expecting ',' delimiter: line 1 column 222 (char 221)": 2,
+            "Expecting ',' delimiter: line 1 column 217 (char 216)": 4,
+            "delivery_slot value": 9,
+            "Expecting value: line 1 column 216 (char 215)": 5,
+            "Expecting ',' delimiter: line 1 column 218 (char 217)": 8,
+            "Expecting value: line 1 column 214 (char 213)": 1,
+            "Expecting ',' delimiter: line 1 column 220 (char 219)": 4,
+            "Expecting value: line 1 column 212 (char 211)": 1,
+            "Expecting ',' delimiter: line 1 column 215 (char 214)": 3,
+            "Expecting ',' delimiter: line 1 column 224 (char 223)": 1,
+            "Expecting ',' delimiter: line 1 column 223 (char 222)": 1,
+            "city": 1,
+            "Expecting value: line 1 column 209 (char 208)": 1,
+            "Expecting value: line 1 column 220 (char 219)": 1,
+            "Expecting value: line 1 column 173 (char 172)": 1,
+            "Expecting value: line 1 column 222 (char 221)": 2,
+            "Expecting ',' delimiter: line 1 column 227 (char 226)": 1,
+            "Expecting ',' delimiter: line 1 column 177 (char 176)": 1,
+            "Expecting value: line 1 column 219 (char 218)": 1,
+            "Expecting ',' delimiter: line 1 column 210 (char 209)": 1,
+            "Expecting value: line 1 column 211 (char 210)": 1,
+            "Expecting ',' delimiter: line 1 column 212 (char 211)": 1,
+            "Expecting value: line 1 column 217 (char 216)": 2,
+            "Expecting ',' delimiter: line 1 column 211 (char 210)": 1
+          }
+        },
+        "recovered": {
+          "json_valid": 0.6,
+          "schema_valid": 0.555,
+          "state_exact": 0.5,
+          "tool_total_exact": 0.5,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.215,
+          "item_precision": 0.5383333333333333,
+          "item_recall": 0.5383333333333333,
+          "item_f1": 0.5383333333333333,
+          "item_exact": 0.505,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "Expecting value: line 1 column 213 (char 212)": 4,
+            "mental_math_exact": 100,
+            "Expecting value: line 1 column 172 (char 171)": 1,
+            "Expecting ',' delimiter: line 1 column 219 (char 218)": 7,
+            "Expecting ',' delimiter: line 1 column 216 (char 215)": 4,
+            "Expecting value: line 1 column 208 (char 207)": 2,
+            "Expecting ',' delimiter: line 1 column 214 (char 213)": 6,
+            "Expecting ',' delimiter: line 1 column 221 (char 220)": 5,
+            "items": 10,
+            "Expecting value: line 1 column 210 (char 209)": 3,
+            "Expecting ',' delimiter: line 1 column 213 (char 212)": 1,
+            "Expecting value: line 1 column 215 (char 214)": 3,
+            "Expecting ',' delimiter: line 1 column 222 (char 221)": 2,
+            "Expecting ',' delimiter: line 1 column 217 (char 216)": 4,
+            "delivery_slot value": 9,
+            "Expecting value: line 1 column 216 (char 215)": 5,
+            "Expecting ',' delimiter: line 1 column 218 (char 217)": 8,
+            "Expecting value: line 1 column 214 (char 213)": 1,
+            "Expecting ',' delimiter: line 1 column 220 (char 219)": 4,
+            "Expecting value: line 1 column 212 (char 211)": 1,
+            "Expecting ',' delimiter: line 1 column 215 (char 214)": 3,
+            "Expecting ',' delimiter: line 1 column 224 (char 223)": 1,
+            "Expecting ',' delimiter: line 1 column 223 (char 222)": 1,
+            "city": 1,
+            "Expecting value: line 1 column 209 (char 208)": 1,
+            "Expecting value: line 1 column 220 (char 219)": 1,
+            "Expecting value: line 1 column 173 (char 172)": 1,
+            "Expecting value: line 1 column 222 (char 221)": 2,
+            "Expecting ',' delimiter: line 1 column 227 (char 226)": 1,
+            "Expecting ',' delimiter: line 1 column 177 (char 176)": 1,
+            "Expecting value: line 1 column 219 (char 218)": 1,
+            "Expecting ',' delimiter: line 1 column 210 (char 209)": 1,
+            "Expecting value: line 1 column 211 (char 210)": 1,
+            "Expecting ',' delimiter: line 1 column 212 (char 211)": 1,
+            "Expecting value: line 1 column 217 (char 216)": 2,
+            "Expecting ',' delimiter: line 1 column 211 (char 210)": 1
+          }
+        }
+      },
+      "v1_synthetic/instruction": {
+        "count": 200,
+        "truncated": 4,
+        "strict": {
+          "structural_ok": 0.37,
+          "script_lexical_ok": 0.6,
+          "facts_ok": 0.285,
+          "passed": 0.175,
+          "reasons": {
+            "forbidden word": 3,
+            "title or keys": 51,
+            "format or count": 58,
+            "missing fact": 36,
+            "Expecting ',' delimiter: line 1 column 467 (char 466)": 1,
+            "word count": 1,
+            "Expecting ':' delimiter: line 1 column 36 (char 35)": 1,
+            "pass": 35,
+            "Expecting ':' delimiter: line 1 column 43 (char 42)": 2,
+            "Expecting value: line 1 column 99 (char 98)": 1,
+            "Expecting value: line 1 column 384 (char 383)": 1,
+            "Expecting value: line 1 column 100 (char 99)": 1,
+            "Expecting ',' delimiter: line 1 column 228 (char 227)": 1,
+            "Expecting value: line 1 column 361 (char 360)": 1,
+            "Expecting value: line 1 column 207 (char 206)": 1,
+            "Expecting ':' delimiter: line 1 column 46 (char 45)": 1,
+            "Expecting ',' delimiter: line 1 column 397 (char 396)": 1,
+            "Expecting value: line 1 column 154 (char 153)": 1,
+            "Expecting value: line 1 column 433 (char 432)": 1,
+            "Expecting ',' delimiter: line 1 column 236 (char 235)": 1,
+            "Unterminated string starting at: line 1 column 173 (char 172)": 1
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.37,
+          "script_lexical_ok": 0.6,
+          "facts_ok": 0.285,
+          "passed": 0.175,
+          "reasons": {
+            "forbidden word": 3,
+            "title or keys": 51,
+            "format or count": 58,
+            "missing fact": 36,
+            "Expecting ',' delimiter: line 1 column 467 (char 466)": 1,
+            "word count": 1,
+            "Expecting ':' delimiter: line 1 column 36 (char 35)": 1,
+            "pass": 35,
+            "Expecting ':' delimiter: line 1 column 43 (char 42)": 2,
+            "Expecting value: line 1 column 99 (char 98)": 1,
+            "Expecting value: line 1 column 384 (char 383)": 1,
+            "Expecting value: line 1 column 100 (char 99)": 1,
+            "Expecting ',' delimiter: line 1 column 228 (char 227)": 1,
+            "Expecting value: line 1 column 361 (char 360)": 1,
+            "Expecting value: line 1 column 207 (char 206)": 1,
+            "Expecting ':' delimiter: line 1 column 46 (char 45)": 1,
+            "Expecting ',' delimiter: line 1 column 397 (char 396)": 1,
+            "Expecting value: line 1 column 154 (char 153)": 1,
+            "Expecting value: line 1 column 433 (char 432)": 1,
+            "Expecting ',' delimiter: line 1 column 236 (char 235)": 1,
+            "Unterminated string starting at: line 1 column 173 (char 172)": 1
+          }
+        }
+      },
+      "natural60/state": {
+        "count": 36,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.0,
+          "schema_valid": 0.0,
+          "state_exact": 0.0,
+          "tool_total_exact": 0.0,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.0,
+          "item_precision": 0.0,
+          "item_recall": 0.0,
+          "item_f1": 0.0,
+          "item_exact": 0.0,
+          "conditional_arithmetic": null,
+          "reasons": {
+            "Expecting value: line 1 column 1 (char 0)": 36
+          }
+        },
+        "recovered": {
+          "json_valid": 0.9722222222222222,
+          "schema_valid": 0.4166666666666667,
+          "state_exact": 0.2222222222222222,
+          "tool_total_exact": 0.2222222222222222,
+          "mental_math_exact": 0.027777777777777776,
+          "sorted_exact": 0.19444444444444445,
+          "item_precision": 0.3796296296296296,
+          "item_recall": 0.3148148148148148,
+          "item_f1": 0.337037037037037,
+          "item_exact": 0.2222222222222222,
+          "conditional_arithmetic": 0.125,
+          "reasons": {
+            "mental_math_exact": 7,
+            "delivery_slot value": 20,
+            "items": 7,
+            "Expecting value: line 1 column 1 (char 0)": 1,
+            "pass": 1
+          }
+        }
+      },
+      "natural60/instruction": {
+        "count": 24,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.5833333333333334,
+          "script_lexical_ok": 0.375,
+          "facts_ok": 0.6666666666666666,
+          "passed": 0.2916666666666667,
+          "reasons": {
+            "pass": 7,
+            "Expecting value: line 1 column 1 (char 0)": 7,
+            "forbidden word": 6,
+            "format or count": 2,
+            "title or keys": 1,
+            "script": 1
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.875,
+          "script_lexical_ok": 0.5416666666666666,
+          "facts_ok": 0.875,
+          "passed": 0.375,
+          "reasons": {
+            "pass": 9,
+            "forbidden word": 8,
+            "missing fact": 2,
+            "format or count": 2,
+            "title or keys": 1,
+            "script": 1,
+            "missing required word": 1
+          }
+        }
+      },
+      "v0_legacy/state": {
+        "count": 200,
+        "truncated": 2,
+        "strict": {
+          "json_valid": 0.0,
+          "schema_valid": 0.0,
+          "state_exact": 0.0,
+          "tool_total_exact": 0.0,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.0,
+          "item_precision": 0.0,
+          "item_recall": 0.0,
+          "item_f1": 0.0,
+          "item_exact": 0.0,
+          "conditional_arithmetic": null,
+          "reasons": {
+            "Expecting value: line 1 column 1 (char 0)": 198,
+            "Extra data: line 1 column 3 (char 2)": 2
+          }
+        },
+        "recovered": {
+          "json_valid": 0.0,
+          "schema_valid": 0.0,
+          "state_exact": 0.0,
+          "tool_total_exact": 0.0,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.0,
+          "item_precision": 0.0,
+          "item_recall": 0.0,
+          "item_f1": 0.0,
+          "item_exact": 0.0,
+          "conditional_arithmetic": null,
+          "reasons": {
+            "Expecting value: line 1 column 1 (char 0)": 198,
+            "Extra data: line 1 column 3 (char 2)": 2
+          }
+        }
+      },
+      "v0_legacy/instruction": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.945,
+          "script_lexical_ok": 0.765,
+          "facts_ok": 1.0,
+          "passed": 0.71,
+          "reasons": {
+            "format or count": 4,
+            "pass": 142,
+            "missing required word": 30,
+            "forbidden word": 17,
+            "word count": 7
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.945,
+          "script_lexical_ok": 0.765,
+          "facts_ok": 1.0,
+          "passed": 0.71,
+          "reasons": {
+            "format or count": 4,
+            "pass": 142,
+            "missing required word": 30,
+            "forbidden word": 17,
+            "word count": 7
+          }
+        }
+      }
+    }
+  },
+  "sarvam-m (4-bit, no-think)": {
+    "stop_token_ids": [
+      2
+    ],
+    "qualification": {
+      "survived": 860,
+      "total": 860
+    },
+    "summary": {
+      "v1_synthetic/state": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.98,
+          "schema_valid": 0.975,
+          "state_exact": 0.695,
+          "tool_total_exact": 0.695,
+          "mental_math_exact": 0.005,
+          "sorted_exact": 0.37,
+          "item_precision": 0.805,
+          "item_recall": 0.805,
+          "item_f1": 0.805,
+          "item_exact": 0.695,
+          "conditional_arithmetic": 0.007194244604316547,
+          "reasons": {
+            "mental_math_exact": 138,
+            "items": 56,
+            "pass": 1,
+            "Expecting ',' delimiter: line 1 column 189 (char 188)": 1,
+            "Expecting ',' delimiter: line 1 column 244 (char 243)": 1,
+            "Expecting ',' delimiter: line 1 column 246 (char 245)": 1,
+            "Expecting ',' delimiter: line 1 column 240 (char 239)": 1,
+            "duplicate product kharbooja": 1
+          }
+        },
+        "recovered": {
+          "json_valid": 0.98,
+          "schema_valid": 0.975,
+          "state_exact": 0.695,
+          "tool_total_exact": 0.695,
+          "mental_math_exact": 0.005,
+          "sorted_exact": 0.37,
+          "item_precision": 0.805,
+          "item_recall": 0.805,
+          "item_f1": 0.805,
+          "item_exact": 0.695,
+          "conditional_arithmetic": 0.007194244604316547,
+          "reasons": {
+            "mental_math_exact": 138,
+            "items": 56,
+            "pass": 1,
+            "Expecting ',' delimiter: line 1 column 188 (char 187)": 1,
+            "Expecting ',' delimiter: line 1 column 243 (char 242)": 1,
+            "Expecting ',' delimiter: line 1 column 245 (char 244)": 1,
+            "Expecting ',' delimiter: line 1 column 239 (char 238)": 1,
+            "duplicate product kharbooja": 1
+          }
+        }
+      },
+      "v1_synthetic/instruction": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.64,
+          "script_lexical_ok": 0.645,
+          "facts_ok": 0.635,
+          "passed": 0.59,
+          "reasons": {
+            "pass": 118,
+            "Expecting value: line 1 column 2 (char 1)": 67,
+            "missing fact": 6,
+            "format or count": 5,
+            "forbidden word": 4
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.965,
+          "script_lexical_ok": 0.97,
+          "facts_ok": 0.96,
+          "passed": 0.915,
+          "reasons": {
+            "pass": 183,
+            "missing fact": 6,
+            "format or count": 5,
+            "title or keys": 2,
+            "forbidden word": 4
+          }
+        }
+      },
+      "natural60/state": {
+        "count": 36,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.05555555555555555,
+          "schema_valid": 0.05555555555555555,
+          "state_exact": 0.05555555555555555,
+          "tool_total_exact": 0.05555555555555555,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.0,
+          "item_precision": 0.05555555555555555,
+          "item_recall": 0.05555555555555555,
+          "item_f1": 0.05555555555555555,
+          "item_exact": 0.05555555555555555,
+          "conditional_arithmetic": 0.0,
+          "reasons": {
+            "Expecting value: line 1 column 2 (char 1)": 34,
+            "mental_math_exact": 2
+          }
+        },
+        "recovered": {
+          "json_valid": 0.8611111111111112,
+          "schema_valid": 0.8611111111111112,
+          "state_exact": 0.8333333333333334,
+          "tool_total_exact": 0.8333333333333334,
+          "mental_math_exact": 0.3055555555555556,
+          "sorted_exact": 0.3611111111111111,
+          "item_precision": 0.8611111111111112,
+          "item_recall": 0.8518518518518519,
+          "item_f1": 0.8555555555555556,
+          "item_exact": 0.8333333333333334,
+          "conditional_arithmetic": 0.36666666666666664,
+          "reasons": {
+            "mental_math_exact": 19,
+            "Expecting ',' delimiter: line 11 column 19 (char 324)": 1,
+            "Expecting ',' delimiter: line 10 column 17 (char 271)": 1,
+            "Expecting value: line 9 column 16 (char 220)": 1,
+            "Expecting value: line 1 column 1 (char 0)": 2,
+            "sorted_exact": 7,
+            "items": 1,
+            "pass": 4
+          }
+        }
+      },
+      "natural60/instruction": {
+        "count": 24,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.625,
+          "script_lexical_ok": 0.4583333333333333,
+          "facts_ok": 0.6666666666666666,
+          "passed": 0.4583333333333333,
+          "reasons": {
+            "pass": 11,
+            "Expecting value: line 1 column 2 (char 1)": 8,
+            "forbidden word": 2,
+            "format or count": 1,
+            "script": 2
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.9583333333333334,
+          "script_lexical_ok": 0.7916666666666666,
+          "facts_ok": 0.9583333333333334,
+          "passed": 0.75,
+          "reasons": {
+            "pass": 18,
+            "forbidden word": 2,
+            "format or count": 1,
+            "script": 2,
+            "missing fact": 1
+          }
+        }
+      },
+      "v0_legacy/state": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "json_valid": 0.0,
+          "schema_valid": 0.0,
+          "state_exact": 0.0,
+          "tool_total_exact": 0.0,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.0,
+          "item_precision": 0.0,
+          "item_recall": 0.0,
+          "item_f1": 0.0,
+          "item_exact": 0.0,
+          "conditional_arithmetic": null,
+          "reasons": {
+            "Expecting value: line 1 column 2 (char 1)": 200
+          }
+        },
+        "recovered": {
+          "json_valid": 0.0,
+          "schema_valid": 0.0,
+          "state_exact": 0.0,
+          "tool_total_exact": 0.0,
+          "mental_math_exact": 0.0,
+          "sorted_exact": 0.0,
+          "item_precision": 0.0,
+          "item_recall": 0.0,
+          "item_f1": 0.0,
+          "item_exact": 0.0,
+          "conditional_arithmetic": null,
+          "reasons": {
+            "Expecting value: line 1 column 1 (char 0)": 200
+          }
+        }
+      },
+      "v0_legacy/instruction": {
+        "count": 200,
+        "truncated": 0,
+        "strict": {
+          "structural_ok": 0.585,
+          "script_lexical_ok": 0.485,
+          "facts_ok": 0.64,
+          "passed": 0.45,
+          "reasons": {
+            "pass": 90,
+            "Expecting value: line 1 column 2 (char 1)": 72,
+            "script": 5,
+            "missing required word": 12,
+            "word count": 11,
+            "forbidden word": 10
+          }
+        },
+        "recovered": {
+          "structural_ok": 0.945,
+          "script_lexical_ok": 0.755,
+          "facts_ok": 1.0,
+          "passed": 0.72,
+          "reasons": {
+            "pass": 144,
+            "forbidden word": 15,
+            "script": 7,
+            "missing required word": 23,
+            "word count": 11
           }
         }
       }
