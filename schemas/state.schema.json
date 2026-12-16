@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phenomena": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "provenance": {
+      "type": [
+        "object",
+        "string"
+      ]
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "enum": [
+              "user",
+              "system",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "gold": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delivery_slot": {
+          "enum": [
+            "morning",
+            "afternoon",
+            "evening"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "qty": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "unit_price": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "name",
+              "qty",
+              "unit_price"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "total_inr": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "order_id",
+        "city",
+        "delivery_slot",
+        "items",
+        "total_inr"
+      ],
+      "additionalProperties": false
+    },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "id",
+    "split",
+    "domain",
+    "phenomena",
+    "provenance",
+    "messages",
+    "gold",
+    "aliases"
+  ],
+  "additionalProperties": false
+}

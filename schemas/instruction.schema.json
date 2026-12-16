@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phenomena": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "provenance": {
+      "type": [
+        "object",
+        "string"
+      ]
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "enum": [
+              "user",
+              "system",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "rules": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "json_deva"
+            },
+            "script": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required_word": {
+              "type": "string",
+              "minLength": 1
+            },
+            "forbidden_word": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required_facts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "exact_tips": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "exact_keys": {
+              "const": [
+                "title",
+                "tips"
+              ]
+            }
+          },
+          "required": [
+            "format",
+            "exact_tips"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "bullets"
+            },
+            "script": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required_word": {
+              "type": "string",
+              "minLength": 1
+            },
+            "forbidden_word": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required_facts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "exact_bullets": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "min_words": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_words": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "format",
+            "exact_bullets"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "numbered_lines"
+            },
+            "script": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required_word": {
+              "type": "string",
+              "minLength": 1
+            },
+            "forbidden_word": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required_facts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "exact_lines": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "ascii_digits_only": {
+              "type": "boolean"
+            },
+            "min_words_per_line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "format",
+            "exact_lines"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "split",
+    "domain",
+    "phenomena",
+    "provenance",
+    "messages",
+    "rules"
+  ],
+  "additionalProperties": false
+}
