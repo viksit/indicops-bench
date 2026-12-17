@@ -484,6 +484,29 @@ instruction numbers are not comparable with v1: the v1 grader is stricter on scr
 and word counts, and v0 Part B overlaps the Dhīr training distribution.
 The evaluator applies v1 grading to legacy rows.
 
+### Sealed Private Validation Split (`IndicOps-Private-v1`)
+
+`IndicOps-Private-v1` (`100` items: `50` multi-turn Hinglish state-tracking + `50` strict pure-Devanagari instruction-following) is a held-out out-of-domain validation split kept strictly outside public repositories to guard against training-set contamination and benchmark memorization.
+
+- **Cryptographic SHA-256 commitment hashes (frozen prior to evaluation):**
+  - `private100_state.jsonl`: `190a959b9a99f3585f3609206fa3fa1a4ec36eb452aa4a80c155bed83a4618cc`
+  - `private100_inst.jsonl`: `327c9ac39d46f3797277a51f79272fe76105fa255abd7b1fb95c65a2ed774312`
+- **Request-only access policy:** Raw prompts, conversations, reference labels, and per-item predictions are never published to GitHub, Hugging Face, or public buckets. Access is granted solely via (1) **blind evaluation submission** returning aggregate metrics only, or (2) a signed **no-training Data Use Agreement (DUA)** prohibiting redistribution, mirroring, or inclusion in pretraining, SFT, RL, or synthetic-data corpora.
+
+All runs below ran sequentially on Apple Silicon MLX (`temp=0.0`, `max_tokens=512`), passing `100/100` stop-token qualification (`0` leaked stop tokens across all `900` generations; `1/50` instruction truncation on `Qwen3.5-2B`, `0` elsewhere).
+
+| Model | State Strict (Recov) | Mental-Math | JSON Valid Strict (Recov) | Item F1 Strict (Recov) | Formula Leaks | Inst Strict (Recov) |
+|---|---|---|---|---|---|---|
+| Stock Dhīr-2B (FP16) | 14.0% (14.0%) 7/50 | 0.0% (0/50) | 72.0% (72.0%) 36/50 | 0.3997 (0.3997) | 0 | 4.0% (4.0%) 2/50 |
+| Dhīr-2B-Plus v1 (FP16) | 14.0% (14.0%) 7/50 | 0.0% (0/50) | 76.0% (76.0%) 38/50 | 0.2973 (0.2973) | 9 | 52.0% (52.0%) 26/50 |
+| Dhīr-2B-Plus v1 (8-bit) | 16.0% (16.0%) 8/50 | 0.0% (0/50) | 80.0% (80.0%) 40/50 | 0.2853 (0.2853) | 8 | 48.0% (48.0%) 24/50 |
+| Dhīr-2B-Plus v2 Arm A (8-bit) | 30.0% (30.0%) 15/50 | 2.0% (1/50) | 98.0% (98.0%) 49/50 | 0.5298 (0.5298) | 0 | 0.0% (0.0%) 0/50 |
+| Qwen3.5-2B (BF16, no-think) | 38.0% (38.0%) 19/50 | 0.0% (0/50) | 100.0% (100.0%) 50/50 | 0.8180 (0.8180) | 0 | 18.0% (18.0%) 9/50 |
+| Qwen3.5-9B (4-bit, no-think) | 76.0% (76.0%) 38/50 | 2.0% (1/50) | 100.0% (100.0%) 50/50 | 0.9033 (0.9033) | 0 | 24.0% (24.0%) 12/50 |
+| Dhīr-5B-A1.7B (BF16) | 48.0% (48.0%) 24/50 | 0.0% (0/50) | 100.0% (100.0%) 50/50 | 0.8209 (0.8209) | 0 | 22.0% (22.0%) 11/50 |
+| Krutrim-2-Instruct (12B, 4-bit) | 2.0% (70.0%) 1/50 (35/50) | 0.0% (0/50) | 2.0% (98.0%) 1/50 (49/50) | 0.0200 (0.8978) | 1 | 32.0% (36.0%) 16/50 (18/50) |
+| Sarvam-M (24B, 4-bit, no-think) | 4.0% (80.0%) 2/50 (40/50) | 0.0% (0/50) | 4.0% (90.0%) 2/50 (45/50) | 0.0400 (0.8667) | 5 | 38.0% (58.0%) 19/50 (29/50) |
+
 ---
 
 ## 6. Limitations and provenance
