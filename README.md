@@ -332,7 +332,7 @@ earlier results stay reproducible. v1 never edits them. `data/synthetic/SHA256SU
 
 ## 5. Baseline leaderboard
 
-All numbers are strict mode, from
+All headline numbers below use **recovered mode** (stripping one enclosing Markdown code fence such as `` ```json `` or a leading `<think>` block before grading), with **strict** (zero-wrapper raw output) shown right beside it whenever they differ. Source:
 [baselines/leaderboard_summary.json](baselines/leaderboard_summary.json).
 Per-model raw results are in `baselines/results/`. Part A reports
 **exact state**, with tool-computed total equal to it for every model below.
@@ -344,7 +344,7 @@ Part B reports **full pass rate**. Small splits carry wide error
 
 ### v1 Synthetic (200 state + 200 instruction)
 
-| Model | Size | State exact | Mental-math | Instruction pass |
+| Model | Size | State exact (Recovered / Strict) | Mental-math | Instruction pass (Recovered / Strict) |
 |---|---|---|---|---|
 | Deterministic template parser | — | 100.0% (200/200) | 100.0% (200/200) | 0.0% (0/200) |
 | Stock Dhīr-2B | 4.07 GB | 15.0% (30/200) | 0.0% (0/200) | 33.0% (66/200) |
@@ -359,12 +359,12 @@ Part B reports **full pass rate**. Small splits carry wide error
 | Dhīr-5B-A1.7B (8-bit) | 5.42 GB | 17.5% (35/200) | 0.0% (0/200) | 42.5% (85/200) |
 | Dhīr-5B-A1.7B (4-bit) | 2.88 GB | 17.5% (35/200) | 0.0% (0/200) | 55.0% (110/200) |
 | Krutrim-2-instruct (4-bit) | 6.91 GB | 50.0% (100/200) | 0.0% (0/200) | 17.5% (35/200) |
-| sarvam-m (4-bit, no-think) | 13.28 GB | 69.5% (139/200) | 0.5% (1/200) | 59.0% (118/200) |
+| sarvam-m (4-bit, no-think) | 13.28 GB | 69.5% (139/200) | 0.5% (1/200) | **91.5%** (183/200) / strict 59.0% |
 | GPT / Claude / Gemini | — | TBD | TBD | TBD |
 
 ### Natural-60 (36 state + 24 instruction)
 
-| Model | Size | State exact | Mental-math | Instruction pass |
+| Model | Size | State exact (Recovered / Strict) | Mental-math | Instruction pass (Recovered / Strict) |
 |---|---|---|---|---|
 | Deterministic template parser | — | 0.0% (0/36) | 0.0% (0/36) | 0.0% (0/24) |
 | Stock Dhīr-2B | 4.07 GB | 8.3% (3/36) | 0.0% (0/36) | 8.3% (2/24) |
@@ -378,11 +378,11 @@ Part B reports **full pass rate**. Small splits carry wide error
 | Dhīr-5B-A1.7B (BF16) | 10.20 GB | 13.9% (5/36) | 2.8% (1/36) | 25.0% (6/24) |
 | Dhīr-5B-A1.7B (8-bit) | 5.42 GB | 16.7% (6/36) | 2.8% (1/36) | 20.8% (5/24) |
 | Dhīr-5B-A1.7B (4-bit) | 2.88 GB | 30.6% (11/36) | 5.6% (2/36) | 16.7% (4/24) |
-| Krutrim-2-instruct (4-bit) | 6.91 GB | 0.0% (0/36) | 0.0% (0/36) | 29.2% (7/24) |
-| sarvam-m (4-bit, no-think) | 13.28 GB | 5.6% (2/36) | 0.0% (0/36) | 45.8% (11/24) |
+| Krutrim-2-instruct (4-bit) | 6.91 GB | **22.2%** (8/36) / strict 0.0% | 2.8% (1/36) | **37.5%** (9/24) / strict 29.2% |
+| sarvam-m (4-bit, no-think) | 13.28 GB | **83.3%** (30/36) / strict 5.6% | **30.6%** (11/36) / strict 0.0% | **75.0%** (18/24) / strict 45.8% |
 | GPT / Claude / Gemini | — | TBD | TBD | TBD |
 
-> **Recovered-mode note for fence-wrapping Indian models:** `sarvam-m (4-bit, no-think)` wraps JSON responses in Markdown `` ```json `` fences (`34/36` `natural60/state`, `8/24` `natural60/instruction`, `67/200` `v1_synthetic/instruction`). Stripping one enclosing fence in recovered mode lifts `sarvam-m` to **`83.3%` (`30/36`)** on `natural60` state (`30.6%` `11/36` mental-math), **`75.0%` (`18/24`)** on `natural60` instruction, and **`91.5%` (`183/200`)** on `v1_synthetic` instruction. `Krutrim-2-instruct (4-bit)` similarly wraps all `36/36` `natural60` state outputs in `` ```json `` (`22.2%` `8/36` recovered state, `37.5%` `9/24` recovered instruction).
+> **Strict vs. recovered note:** All headline numbers above strip one enclosing Markdown code fence (`` ```json ``) so fence-wrapping models (`sarvam-m` and `Krutrim-2-instruct`) are judged fairly on underlying accuracy. Strict zero-wrapper pass rates are shown alongside recovered scores whenever they differ.
 
 Frontier reference slots are empty. Fill them with
 `eval.py --backend openai|anthropic`.
@@ -495,7 +495,7 @@ The evaluator applies v1 grading to legacy rows.
 
 All runs below ran sequentially on Apple Silicon MLX (`temp=0.0`, `max_tokens=512`), passing `100/100` stop-token qualification (`0` leaked stop tokens across all `900` generations; `1/50` instruction truncation on `Qwen3.5-2B`, `0` elsewhere).
 
-| Model | State Strict (Recov) | Mental-Math | JSON Valid Strict (Recov) | Item F1 Strict (Recov) | Formula Leaks | Inst Strict (Recov) |
+| Model | State Recov (Strict) | Mental-Math | JSON Valid Recov (Strict) | Item F1 Recov (Strict) | Formula Leaks | Inst Recov (Strict) |
 |---|---|---|---|---|---|---|
 | Stock Dhīr-2B (FP16) | 14.0% (14.0%) 7/50 | 0.0% (0/50) | 72.0% (72.0%) 36/50 | 0.3997 (0.3997) | 0 | 4.0% (4.0%) 2/50 |
 | Dhīr-2B-Plus v1 (FP16) | 14.0% (14.0%) 7/50 | 0.0% (0/50) | 76.0% (76.0%) 38/50 | 0.2973 (0.2973) | 9 | 52.0% (52.0%) 26/50 |
@@ -504,8 +504,8 @@ All runs below ran sequentially on Apple Silicon MLX (`temp=0.0`, `max_tokens=51
 | Qwen3.5-2B (BF16, no-think) | 38.0% (38.0%) 19/50 | 0.0% (0/50) | 100.0% (100.0%) 50/50 | 0.8180 (0.8180) | 0 | 18.0% (18.0%) 9/50 |
 | Qwen3.5-9B (4-bit, no-think) | 76.0% (76.0%) 38/50 | 2.0% (1/50) | 100.0% (100.0%) 50/50 | 0.9033 (0.9033) | 0 | 24.0% (24.0%) 12/50 |
 | Dhīr-5B-A1.7B (BF16) | 48.0% (48.0%) 24/50 | 0.0% (0/50) | 100.0% (100.0%) 50/50 | 0.8209 (0.8209) | 0 | 22.0% (22.0%) 11/50 |
-| Krutrim-2-Instruct (12B, 4-bit) | 2.0% (70.0%) 1/50 (35/50) | 0.0% (0/50) | 2.0% (98.0%) 1/50 (49/50) | 0.0200 (0.8978) | 1 | 32.0% (36.0%) 16/50 (18/50) |
-| Sarvam-M (24B, 4-bit, no-think) | 4.0% (80.0%) 2/50 (40/50) | 0.0% (0/50) | 4.0% (90.0%) 2/50 (45/50) | 0.0400 (0.8667) | 5 | 38.0% (58.0%) 19/50 (29/50) |
+| Krutrim-2-Instruct (12B, 4-bit) | **70.0%** (2.0%) 35/50 | 0.0% (0/50) | **98.0%** (2.0%) 49/50 | **0.8978** (0.0200) | 1 | **36.0%** (32.0%) 18/50 |
+| Sarvam-M (24B, 4-bit, no-think) | **80.0%** (4.0%) 40/50 | 0.0% (0/50) | **90.0%** (4.0%) 45/50 | **0.8667** (0.0400) | 5 | **58.0%** (38.0%) 29/50 |
 
 ---
 
