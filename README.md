@@ -67,12 +67,32 @@ and, for some products, write strictly in Devanagari.
 
 Existing public benchmarks cover parts of this problem:
 
-- **IndicIFEval** tests instruction following with clean, single-turn,
-  native-script prompts. It has no multi-turn state and no noisy Hinglish input.
-- **Hinglish-TOP** is an older single-turn semantic slot-parsing set. It does
-  not test edits, cancellations or arithmetic over a conversation.
-- **Tau-bench** and **MultiWOZ** test multi-turn tool use and state tracking,
-  but in English only.
+- **`sarvamai/samvaad-bench-v2.1`** (Sarvam AI, Apache 2.0, Nov 2026): 338
+  test examples across 13 Indian languages (including code-mixed Indian
+  language + English) for customer-service voice agents. It evaluates
+  next-turn action/tool selection (158 speech-only, 146 silent tool call,
+  34 speech+tool, 33 workflow state transitions) with 620 deterministic checks
+  plus 3,340 rubric instances. IndicOps-Bench differs by testing cumulative
+  multi-turn Hinglish state reconstruction and cross-script pure-Devanagari
+  constrained generation with 100% deterministic grading (zero rubric or LLM
+  judge).
+- **`krutrim-ai-labs/VoiceAgentBench`** (Ola Krutrim, arXiv:2510.07978, Feb
+  2026): A speech + text tool-calling benchmark across 7 languages (`en`, `hi`,
+  `bn`, `ta`, `te`, `ml`, `mr`) covering single, parallel, sequential, and
+  multi-turn tool calls plus safety refusals under a custom Krutrim community
+  license. IndicOps-Bench differs by focusing on Apache 2.0 text/WhatsApp
+  Hinglish cumulative state tracking and pure-Devanagari constraints rather
+  than speech-first tool calling.
+- **`ai4bharat/IndicIFBench` & `ai4bharat/IndicIFEval`** (AI4Bharat, Dec
+  2026): Single-turn verifiable instruction-following across 14 Indic
+  languages (`IndicIFBench` has 3,822 native-speaker-reviewed prompts,
+  including `hi_roman` romanized configs). IndicOps-Bench adds cross-script
+  noisy Hinglish -> strict pure-Devanagari constraints alongside Part A
+  multi-turn state tracking.
+- **`Hinglish-TOP`**: An older single-turn semantic slot-parsing set; it does
+  not test edits, cancellations, or arithmetic across a conversation.
+- **`Tau-bench` & `MultiWOZ`**: Multi-turn tool-use and state-tracking
+  benchmarks, but in English only.
 
 IndicOps-Bench targets the gap between them, starting with the Hindi/Hinglish
 seed track and designed to extend cleanly across Tanglish, Banglish, Kanglish,
